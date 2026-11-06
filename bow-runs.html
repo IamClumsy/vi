@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter your stats and measured runs and compare them with the planner.">
+<meta name="theme-color" content="#121315">
+<title>Bow Test Runs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+/* Layout: stat strip on top, three-path skill tree on the left, sticky results rail on the right; stacks on phones. */
+:root{
+  --bg:#121315; --bg2:#17191c; --panel:#1b1e22; --panel2:#262a30; --ink:#ebe6dc; --muted:#9a968c; --line:#30343a;
+  --accent:#d6a24a; --accent-soft:#3a2f1c; --accent-ink:#1b1408; --accent-line:#8a6a32;
+  --gain:#7cc7a4; --venom:#b897ee; --ability:#6fa8dc; --danger:#ef8b80; --good:#7fd49b;
+  --f-display:"Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#e9ebe8; --bg2:#f1f2ef; --panel:#fbfbf9; --panel2:#e3e6e1; --ink:#1c1e1b; --muted:#5d625b; --line:#cdd2ca;
+  --accent:#8f5e12; --accent-soft:#f3e6c9; --accent-ink:#ffffff; --accent-line:#c79b55;
+  --gain:#1d7a57; --venom:#6f45ad; --ability:#2f6aa3; --danger:#b3261e; --good:#1c7a48; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#e9ebe8; --bg2:#f1f2ef; --panel:#fbfbf9; --panel2:#e3e6e1; --ink:#1c1e1b; --muted:#5d625b; --line:#cdd2ca;
+  --accent:#8f5e12; --accent-soft:#f3e6c9; --accent-ink:#ffffff; --accent-line:#c79b55;
+  --gain:#1d7a57; --venom:#6f45ad; --ability:#2f6aa3; --danger:#b3261e; --good:#1c7a48; color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);background-image:radial-gradient(1200px 500px at 70% -10%,var(--accent-soft),transparent 70%);background-repeat:no-repeat;color:var(--ink);font:14px/1.5 var(--f-body)}
+.wrap{max-width:1280px;margin:0 auto;padding-block:20px 48px;padding-inline:16px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:2.1rem;letter-spacing:.02em;line-height:1.05}
+h1 .tag{color:var(--accent)}
+.sub{color:var(--muted);margin:2px 0 0}
+.eyebrow{font:600 .7rem/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 12px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* stats */
+details.stats{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+details.stats>summary{cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
+details.stats>summary::-webkit-details-marker{display:none}
+details.stats>summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details.stats[open]>summary::before{transform:rotate(90deg)}
+.sumline{color:var(--muted);font-size:.85rem}
+.statbody{padding:0 16px 16px;display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--ink);font:500 .95rem var(--f-mono)}
+.field.check{flex-direction:row;align-items:center;gap:8px;padding-top:18px}
+.field.check label{color:var(--ink);font-size:.85rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 12px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* main grid */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:minmax(0,1fr)}}
+.treehead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--accent)}
+.legend .l-sel::before{background:var(--accent)}
+.legend .l-av::before{border-style:dashed}
+.legend .l-mine::before{background:color-mix(in srgb,var(--accent) 30%,var(--bg2))}
+.legend .l-lock::before{border-color:var(--line)}
+.legend .l-gain::before{border:0;background:var(--gain)}
+.root{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:12px}
+.root::after{content:"";width:1px;height:12px;background:var(--accent-line)}
+.root .eyebrow{font-size:.62rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.colhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.colhead .pts{font:500 .78rem var(--f-mono);color:var(--accent)}
+.col h2{font-size:1.02rem;letter-spacing:.02em}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp .gt{font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.grp.fork .gt::after{content:" · pick one";color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.node{position:relative;border:1px dashed var(--accent-line);background:var(--bg2);border-radius:7px;padding:6px 9px;min-width:46px;text-align:left;display:flex;flex-direction:column;gap:2px;line-height:1.2;transition:border-color .12s,transform .12s}
+.node:hover{border-color:var(--accent);transform:translateY(-1px)}
+.node .nm{font-weight:600;font-size:.82rem}
+.node .meta{font:400 .68rem var(--f-mono);color:var(--muted)}
+.node.sel{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 82%,#000));border:1px solid var(--accent);color:var(--accent-ink);box-shadow:0 1px 0 rgba(255,255,255,.15) inset}
+.node.sel .meta{color:var(--accent-ink);opacity:.8}
+.node.mine{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 30%,var(--bg2));color:var(--ink)}
+.node.mine .meta{color:var(--ink);opacity:.75}
+.node.sel.partial{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 82%,#000))}
+.node.lock{border:1px solid var(--line);background:transparent;color:var(--muted)}
+.node.lock .nm{font-weight:500}
+.node.gated{opacity:.45}
+.node .meta b{color:var(--gain);font-weight:600}
+.node.sel .meta b{color:inherit}
+.node.focus{outline:2px solid var(--accent);outline-offset:2px}
+.track{display:inline-flex;align-items:stretch}
+.track .node{border-radius:0;margin-left:-1px}
+.track .node:first-child{border-radius:7px 0 0 7px;margin-left:0}
+.track .node:last-child{border-radius:0 7px 7px 0}
+.track .node .nm{font-family:var(--f-display)}
+.pips{display:flex;gap:2px;margin-top:2px}
+.pips i{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;display:block}
+.pips i.on{background:currentColor}
+.pips i.mine{background:color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+.caps{margin-top:12px;background:linear-gradient(180deg,var(--accent-soft),var(--panel) 70%);border:1px solid var(--accent-line);border-radius:12px;padding:14px;display:grid;gap:8px}
+.note{color:var(--muted);font-size:.8rem;margin:0}
+
+/* rail */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:12px}
+@media (max-width:980px){.rail{position:static}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card.hero{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-soft),var(--panel) 55%)}
+.dps{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dps .big{font:700 3rem/1 var(--f-display);letter-spacing:.01em;color:var(--accent)}
+.dps .unit{font:500 .9rem var(--f-display);color:var(--muted)}
+.delta{font:500 .85rem var(--f-mono)}
+.delta.up{color:var(--good)} .delta.down{color:var(--danger)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:.84rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.over{color:var(--danger)}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:14px;background:var(--panel2)}
+.stack i{display:block;height:100%}
+.legendrows{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 10px;font-size:.8rem;margin-top:10px;align-items:center}
+.legendrows .sw{width:9px;height:9px;border-radius:2px}
+.legendrows .v{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.legendrows .p{font-family:var(--f-mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:.8rem}
+.bar .track{height:10px;background:var(--panel2);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:3px}
+.bar .fill.v{background:var(--venom)} .bar .fill.b{background:var(--accent)}
+.bar .val{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;background:var(--bg)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.chip.off{text-decoration:line-through;color:var(--muted)}
+.chip.idle{color:var(--muted);border-style:dashed}
+.picks{display:grid;gap:4px;margin-top:8px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 8px}
+.pick:hover{border-color:var(--accent)}
+.pick .pn{font-weight:600;font-size:.84rem;min-width:0}
+.pick .pv{font:500 .8rem var(--f-mono);color:var(--gain);text-align:right}
+.pick .pc{grid-column:1/-1;font-size:.72rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.prog{height:4px;background:var(--panel2);border-radius:2px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.detail h3{font-size:1rem}
+.detail p{margin:6px 0 0;font-size:.85rem}
+.detail .model{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:6px;margin-top:8px}
+textarea{width:100%;min-height:52px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:.75rem var(--f-mono);padding:6px;resize:vertical}
+details.how{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details.how summary{cursor:pointer;font-family:var(--f-display);font-weight:600}
+details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{margin:4px 0}
+.toast{min-height:1.2em;font-size:.8rem;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card+.card{margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.bar select,.bar input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--ink);font:500 .9rem var(--f-body)}
+.kv2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kv2>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg2)}
+.kv2 b{display:block;font:600 1.1rem var(--f-mono)}
+.kv2 span{color:var(--muted);font-size:.75rem}
+.tw{overflow-x:auto}
+table.runs{border-collapse:collapse;width:100%;min-width:980px;font-size:.85rem}
+table.runs th{font:600 .68rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+table.runs td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.runs input[type=text],table.runs input[type=number],table.runs select{width:100%;min-width:62px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 6px;color:var(--ink);font:500 .85rem var(--f-mono)}
+table.runs input.lab{font-family:var(--f-body);min-width:170px}
+.err.pos{color:var(--gain)}.err.neg{color:var(--danger)}
+.hint{color:var(--muted);font-size:.82rem;margin:8px 0 0}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="siteHdr"><div class="in"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3c8 2 12 8 12 18M6 3c0 8 4 14 12 18M4 12h14m-3-3 3 3-3 3"/></svg> Void Idle Tools</a><nav aria-label="Site"><a href="/new-player">Start</a><a href="/bow-planner">Bow Planner</a><a href="/bow-runs" aria-current="page">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/bow-build">Bow Guide</a><a href="/general-planner">Gen Planner</a><a href="/general-roadmap">Gen Roadmap</a><a href="/general-endgame">Gen Endgame</a></nav><div class="tools"><button type="button" class="sbtn" data-themebtn aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="lbl">Light</span></button></div></div></header>
+
+<div class="wrap">
+ <header class="top"><div><div class="eyebrow">Void Idle · The Patient Hunter</div><h1>Bow <span class="tag">Test Runs</span></h1><p class="sub">Enter your sheet values, then log measured runs and see what the planner predicts for each. Everything is saved in this browser only.</p></div></header>
+ <div class="grid2">
+  <div>
+   <section class="card"><div class="eyebrow" style="margin-bottom:8px">Character stats</div>
+    <div class="bar"><select id="presetSel" aria-label="Preset"></select><input type="text" id="presetName" placeholder="Name for new preset" aria-label="New preset name"><button class="btn" id="saveNew">Save as new</button><button class="btn" id="saveCur">Update this preset</button><button class="btn" id="delPre">Delete</button></div>
+    <p class="hint" style="margin-top:0">Use the sheet values with the Bow tree taken out (hit, crit, crit damage and damage are "minus tree"). The planner adds your tree on top, the same as the main planner does.</p>
+    <div class="fields" id="f-char" style="margin-top:12px"></div>
+    <div class="eyebrow" style="margin:16px 0 8px">Fight and gear assumptions</div>
+    <div class="fields" id="f-fight"></div>
+   </section>
+  </div>
+  <div>
+   <section class="card hero"><div class="eyebrow">Effective with selected preset</div>
+    <div class="dps"><span class="big num" id="dpsBig">—</span><span class="unit">DPS, no overkill</span></div>
+    <div class="kv2" style="margin-top:10px" id="eff"></div>
+    <p class="hint">Uses your Bow build from the main planner (58 points, with Killing Shot at the rank in the stats form). Berserk is shown as an average and never mixed into the base number.</p>
+   </section>
+  </div>
+ </div>
+ <section class="card" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">Test runs</div>
+  <div class="bar"><button class="btn primary" id="addRun">Add a run</button><button class="btn" id="recalc">Recompute all</button><button class="btn" id="resetRuns">Restore my logged runs</button></div>
+  <div class="tw"><table class="runs"><thead><tr><th>Run</th><th>Preset</th><th>Grip</th><th>Boss</th><th>Exec time %</th><th>Poison lost %</th><th>Window s</th><th>Berserk s</th><th>Measured DPS</th><th>Predicted</th><th>Gap</th><th>Measured auto avg</th><th>Crit % seen</th><th></th></tr></thead><tbody id="runs"></tbody></table></div>
+  <p class="hint">The sim always uses the preset fight length (180s, with mana potions assumed); Window is only used to work out how much of the run Berserk covered. Measured DPS is the Combat Stats number with "No overkill" ticked, scrolls and flasks off. "Berserk s" is how many seconds of Berserk fell inside the run; the prediction multiplies ATK-scaled damage (91%) by 5 for those seconds. Gap is measured against predicted, so a negative gap means the planner is too high.</p>
+ </section>
+</div>
+<script>
+// ---------- Tree data (from the Bow tree in the Void Idle build calculator) ----------
+const RAW=[
+["venom_tip","Venom Tip","imbue",1,1,null,null,null,"Imbue (toggle) — coat your arrows in venom. Auto-attacks have a 25% chance to deal +9.6% ATK bonus damage and stack Venom on the target, cutting its armor by 4% per stack (up to 5). Each proc adds a stack and refreshes the 6s timer (hits that do not proc do not refresh it). 1 mana/hit"],
+["arrow_shower_1","Arrow Shower I","active",1,1,"venom_tip",null,null,"Rain arrows on the whole pack — 57% ATK to every enemy. Shreds 4% DEF for 6s. CD 14s. Mana 30"],
+["arrow_shower_2","Arrow Shower II","tier",2,1,"arrow_shower_1",null,null,"82% ATK to every enemy. Shreds 6% DEF for 6s. CD 13s. Mana 45"],
+["arrow_shower_3","Arrow Shower III","tier",3,1,"arrow_shower_2",null,null,"108% ATK to every enemy. Shreds 7% DEF for 6s. CD 12s. Mana 60"],
+["arrow_shower_4","Arrow Shower IV","tier4",5,1,"arrow_shower_3",null,null,"133% ATK to every enemy. Shreds 9% DEF for 6s. CD 11s. Mana 75"],
+["as_acid","Acid Rain","passive",2,1,"arrow_shower_2",null,"as_rain","+20% stronger DEF shred, applies vulnerable 8% for 6s."],
+["as_downpour","Downpour","passive",2,1,"arrow_shower_2",null,"as_rain","Pins the whole pack in place. +20% damage."],
+["as_soak","Soak","passive",2,1,"arrow_shower_2",null,"as_rain","A lingering pool. Leaves a DoT (6%/s for 6s)."],
+["piercing_shot_1","Piercing Shot I","active",2,1,"arrow_shower_2",null,null,"A single focused shot for 114% ATK. Ignores DEF. CD 22s. Mana 53"],
+["piercing_shot_2","Piercing Shot II","tier",3,1,"piercing_shot_1",null,null,"152% ATK. Ignores DEF. CD 22s. Mana 68"],
+["piercing_shot_3","Piercing Shot III","tier",4,1,"piercing_shot_2",null,null,"190% ATK. Ignores DEF. CD 22s. Mana 83"],
+["piercing_shot_4","Piercing Shot IV","tier4",5,1,"piercing_shot_3",null,null,"234% ATK. Ignores DEF. CD 22s. Mana 90"],
+["ps_crippling","Crippling","passive",2,1,"piercing_shot_2",null,"ps_pierce","Applies slow 20% for 6s, applies vulnerable 8% for 6s."],
+["ps_serrated","Serrated","passive",2,1,"piercing_shot_2",null,"ps_pierce","A jagged tip. Leaves a DoT (11%/s for 6s)."],
+["ps_sniper","Sniper","passive",2,1,"piercing_shot_2",null,"ps_pierce","Bigger, slower, deadlier. +25% damage, +30% cooldown."],
+["marksmans_str_1","Marksman's Strength I","passive",1,1,"arrow_shower_1",null,null,"+1 STR."],
+["marksmans_str_2","Marksman's Strength II","passive",1,1,"marksmans_str_1",null,null,"+1 STR."],
+["marksmans_str_3","Marksman's Strength III","passive",1,1,"marksmans_str_2",null,null,"+1 STR."],
+["marksmans_str_4","Marksman's Strength IV","passive",1,1,"marksmans_str_3",null,null,"+2 STR."],
+["eagle_sight","Eagle Sight","passive",3,1,"marksmans_str_4",null,null,"Against any enemy you've already debuffed, your auto-attacks never miss."],
+["wind_reader","Wind Reader","passive",1,1,"arrow_shower_1",null,null,"+1.3% crit chance."],
+["martyr","Martyr","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — you take +25% damage, but you deal +25% more."],
+["precision","Precision","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — you can never crit, but every hit lands for full crit-tier damage."],
+["single_arrow","Single Arrow","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — no more multishot: every auto is one arrow that always pierces armor and hits 40% harder."],
+["unbound","Unbound","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — damage abilities lose their cooldowns (1s floor), but every ability hits for half and costs 2× mana. Support abilities keep their cooldowns."],
+["keen_eye","Keen Eye","passive",1,4,"venom_tip",null,null,"A permanent boost to your hit chance.",["+2% hit chance","+3% hit chance","+5% hit chance","+7% hit chance"]],
+["eagle_eye","Eagle Eye","passive",1,1,"keen_eye",null,null,"+2% hit chance."],
+["marked_prey_1","Marked Prey I","passive",1,1,"keen_eye",null,null,"+0.7% damage."],
+["marked_prey_2","Marked Prey II","passive",1,1,"marked_prey_1",null,null,"+0.7% damage."],
+["marked_prey_3","Marked Prey III","passive",1,1,"marked_prey_2",null,null,"+0.7% damage."],
+["marked_prey_4","Marked Prey IV","passive",1,1,"marked_prey_3",null,null,"+0.7% damage."],
+["hunters_mark","Hunter's Mark (passive)","passive",3,1,"marked_prey_4",null,null,"Keep firing at one enemy: each hit stacks +3% auto-attack damage on that target (up to 10). Switch targets or let it die and the stacks reset."],
+["parasitic_1","Parasitic Arrow I","active",2,1,"keen_eye",null,null,"95% ATK. Applies 7% vulnerable for 10s. CD 18s. Mana 45"],
+["parasitic_2","Parasitic Arrow II","tier",3,1,"parasitic_1",null,null,"127% ATK. Applies 9% vulnerable for 10s. CD 18s. Mana 53"],
+["parasitic_3","Parasitic Arrow III","tier",4,1,"parasitic_2",null,null,"162% ATK. Applies 11% vulnerable for 10s. CD 18s. Mana 68"],
+["parasitic_4","Parasitic Arrow IV","tier4",5,1,"parasitic_3",null,null,"203% ATK. Applies 13% vulnerable for 10s. CD 18s. Mana 75"],
+["pa_festering","Festering","passive",2,1,"parasitic_2",null,"pa_parasit","+20% stronger vulnerable."],
+["pa_hemotoxin","Hemotoxin","passive",2,1,"parasitic_2",null,"pa_parasit","Leaves a DoT (11%/s for 6s)."],
+["pa_leech","Leech","passive",2,1,"parasitic_2",null,"pa_parasit","Heals 12% of the damage dealt."],
+["pa_heavy","Heavy","passive",2,1,"parasitic_3",null,"pa_shot","+18% damage, +10% cooldown."],
+["pa_pierce","Pierce","passive",2,1,"parasitic_3",null,"pa_shot","Ignores DEF (true damage)."],
+["pa_quick","Quickshot","passive",2,1,"parasitic_3",null,"pa_shot","-30% cooldown."],
+["hunters_mark_1","Hunter's Mark I","active",2,1,"parasitic_2",null,null,"89% ATK marking shot. Applies 13% vulnerable and shreds 10% DEF for 23s. CD 30s. Mana 53"],
+["hunters_mark_2","Hunter's Mark II","tier",3,1,"hunters_mark_1",null,null,"101% ATK. 16% vulnerable, shreds 13% DEF for 23s. CD 30s. Mana 60"],
+["hunters_mark_3","Hunter's Mark III","tier",4,1,"hunters_mark_2",null,null,"114% ATK. 19% vulnerable, shreds 16% DEF for 23s. CD 30s. Mana 75"],
+["hunters_mark_4","Hunter's Mark IV","tier4",5,1,"hunters_mark_3",null,null,"127% ATK. 22% vulnerable, shreds 20% DEF for 23s. CD 30s. Mana 83"],
+["hm_exposed","Exposed","passive",2,1,"hunters_mark_2",null,"hm_mark","The mark's own DEF shred is 20% stronger (20% → 24% at rank IV)."],
+["hm_lingering","Lingering","passive",2,1,"hunters_mark_2",null,"hm_mark","The mark lasts 5% longer."],
+["hm_quarry","Quarry","passive",2,1,"hunters_mark_2",null,"hm_mark","+25% stronger vulnerable."],
+["rapid_draw","Killing Shot","passive",1,4,"venom_tip",null,null,"A permanent boost to your critical damage.",["+6.7% crit damage","+10.1% crit damage","+13.4% crit damage","+16.8% crit damage"]],
+["steady_aim","Steady Aim","passive",1,1,"rapid_draw",null,null,"+1.3% attack speed."],
+["sharpened_tip_1","Sharpened Tip I","passive",1,1,"rapid_draw",null,null,"+0.7% damage."],
+["sharpened_tip_2","Sharpened Tip II","passive",1,1,"sharpened_tip_1",null,null,"+0.7% damage."],
+["sharpened_tip_3","Sharpened Tip III","passive",1,1,"sharpened_tip_2",null,null,"+0.7% damage."],
+["sharpened_tip_4","Sharpened Tip IV","passive",1,1,"sharpened_tip_3",null,null,"+0.7% damage."],
+["true_aim","True Aim","passive",3,1,"sharpened_tip_4",null,null,"Your auto-attacks pierce 15% of enemy armor."],
+["rapid_fire_1","Rapid Fire I","active",2,1,"rapid_draw",null,null,"Your next 3 shots fire at double speed for 57% ATK each (for 15s). CD 20s. Mana 45"],
+["rapid_fire_2","Rapid Fire II","tier",3,1,"rapid_fire_1",null,null,"Next 4 shots at double speed for 67% ATK each. CD 20s. Mana 60"],
+["rapid_fire_3","Rapid Fire III","tier",4,1,"rapid_fire_2",null,null,"Next 5 shots at double speed for 76% ATK each. CD 20s. Mana 75"],
+["rapid_fire_4","Rapid Fire IV","tier4",5,1,"rapid_fire_3",null,null,"Next 5 shots at double speed for 89% ATK each. CD 20s. Mana 90"],
+["rf_aimed","Aimed","passive",2,1,"rapid_fire_2",null,"rf_salvo","Every shot in the volley is a guaranteed crit."],
+["rf_overdraw","Overdraw","passive",2,1,"rapid_fire_2",null,"rf_salvo","+18% damage."],
+["rf_phantom","Phantom Volley","passive",2,1,"rapid_fire_2",null,"rf_salvo","Grants 45% dodge chance for 10s."],
+["rf_salvo","Salvo","passive",2,1,"rapid_fire_2",null,"rf_salvo","+1 hit."],
+["evasion_1","Evasion I","active",2,1,"rapid_fire_2",null,null,"+11% dodge and +15% attack speed for 6s. CD 30s. Mana 30"],
+["evasion_2","Evasion II","tier",3,1,"evasion_1",null,null,"+14% dodge and +20% attack speed for 7s. CD 30s. Mana 45"],
+["evasion_3","Evasion III","tier",4,1,"evasion_2",null,null,"+18% dodge and +25% attack speed for 8s. CD 30s. Mana 60"],
+["evasion_4","Evasion IV","tier4",5,1,"evasion_3",null,null,"+22% dodge and +30% attack speed for 10s. CD 30s. Mana 75"],
+["ev_dodge","Dodge","passive",2,1,"evasion_2",null,"ev_evade","+20% dodge chance."],
+["ev_lasting","Killer Instinct","passive",2,1,"evasion_2",null,"ev_evade","+15% crit chance while Evasion is active."],
+["ev_mend","Mend","passive",2,1,"evasion_2",null,"ev_evade","Heals 8% of your max HP when cast."],
+["apex_predator","Apex Predator","capstone",8,1,null,["parasitic_3","rapid_fire_3","arrow_shower_3"],"bow_capstone","Capstone — +17% all damage and +10% crit chance, with no multishot. Needs Parasitic Arrow III, Rapid Fire III and Arrow Shower III."],
+["master_archer","Master Archer","capstone",8,1,null,["parasitic_3","rapid_fire_3","arrow_shower_3"],"bow_capstone","Capstone — every 5th auto-attack looses 2 extra arrows, each dealing 50% of that hit's damage. Needs Parasitic Arrow III, Rapid Fire III and Arrow Shower III."]
+];
+const MODEL={
+  venom_tip:"Procs are rolled per landed auto. Stacks decay when 6 s pass with no proc. Toggle the imbue off in Fight settings to save mana.",
+  marksmans_str_1:"Counts only if you enter Attack per STR in Fight settings.",marksmans_str_2:"Counts only if you enter Attack per STR.",marksmans_str_3:"Counts only if you enter Attack per STR.",marksmans_str_4:"Counts only if you enter Attack per STR.",
+  eagle_sight:"Autos hit 100% while any debuff (Venom, shred, vulnerable, DoT) is on the target.",
+  pa_leech:"Healing only, adds no DPS.",ev_dodge:"Defensive only, adds no DPS.",ev_mend:"Healing only, adds no DPS.",rf_phantom:"Defensive only, adds no DPS.",
+  ps_crippling:"The 8% vulnerable counts; the slow does not.",
+  martyr:"+25% damage, multiplied with your sheet Damage%. The extra damage taken is ignored.",
+  precision:"Every hit uses your full crit damage multiplier. Crit chance becomes worthless.",
+  single_arrow:"Autos ignore all armor and deal ×1.4. Turns off Master Archer's extra arrows.",
+  unbound:"Arrow Shower, Parasitic, Piercing and Rapid Fire go to a 1 s cooldown, hit for half and cost 2× mana. Hunter's Mark and Evasion keep their cooldowns but still hit for half and cost double.",
+  apex_predator:"+17% damage and +10% crit chance.",master_archer:"Every 5th auto (Rapid Fire shots included) deals double. Disabled by Single Arrow.",
+  hunters_mark:"+3% auto damage per landed auto, up to 10 stacks. In AoE mode stacks reset when each pack dies.",
+  evasion_1:"Cast on cooldown. Attack speed counts only while it lasts.",
+  ev_lasting:"+15% crit only while Evasion is up.",
+  rf_salvo:"One extra double-speed shot per Rapid Fire.",rf_aimed:"Rapid Fire shots always crit.",
+  true_aim:"Autos ignore 15% of the target's remaining armor.",
+  hm_lingering:"Mark debuffs last 5% longer."
+};
+const N=RAW.map(r=>({id:r[0],name:r[1],t:r[2],c:r[3],m:r[4],p:r[5],rq:r[6]||[],f:r[7],d:r[8],ranks:r[9]||null}));
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+
+// ---------- Settings ----------
+const CHAR=[
+ ["atk","Attack","",1371],["interval","Attack interval","s",1.2065],["hit","Hit chance (minus Bow tree)","%",93.00],["crit","Crit chance (minus tree)","%",61.7],
+ ["critDmg","Crit damage (minus tree)","%",381.04],["execute","Execute damage","%",98.5],["ability","Ability damage","%",42.9],["damage","Damage (minus tree)","%",36.4],
+ ["boss","Boss damage","%",20],["cdr","Cooldown reduction","%",18.34],["regen","Mana regen","/10s",125.7],["maxMana","Max mana","",2386]
+];
+const FIGHT=[
+ ["points","Mastery points","pts",62],["mastery","Mastery level","",62],["slots","Ability slots","",4],["ks","Killing Shot rank (Bow tree)","",4],["wr","Wind Reader learned (1/0)","",1],["rf4","Rapid Fire IV learned (1/0)","",0],["fight","Fight length","s",180],
+ ["armor","Enemy damage absorbed","%",40],["execFrac","Time below 40% HP","%",10],["poisonLoss","Poison lost to kills","%",45],["ringCrit","Eagle Eye Ring crit vs full-HP","%",15],["atkBuff","Yin-Yang Ring: Attack buff, time-weighted","%",0],["ringUp","Ring crit uptime","%",100],["gripReset","Grip stacks lost to other resets","%/auto",0],["gripEff","Grip: share of tooltip that reaches Attack","%",66],["bzkShare","Berserk: share of damage it boosts (autos, abilities, imbue, poison)","%",100],["bzkRate","Berserk: extra charge rate from scrolls","%",0],["enemies","Enemies in pack","AoE",3],["packLife","Pack lifetime","s · AoE",15],
+ ["atkPerStr","Attack per STR","",1.67],["partyVuln","Vulnerable from party","%",16]
+];
+const CHECKS=[["targetBoss","Target is a boss",false],["venomOn","Venom imbue on",true],["party","Party play: skip defensive nodes",true],["vulnMax","Vulnerable: only strongest applies",true],["poison","Serpent's Bite Ring poison",true],["grip","Strategist's Grip stacks",true]];
+const DEFENSIVE=new Set(["evasion_1","evasion_2","evasion_3","evasion_4","ev_dodge","ev_lasting","ev_mend","rf_phantom","pa_leech"]);
+const DEFAULT_SEL={venom_tip:1,keen_eye:1,steady_aim:1,marked_prey_1:1,marked_prey_2:1,marked_prey_3:1,marked_prey_4:1,hunters_mark:1,parasitic_1:1,parasitic_2:1,parasitic_3:1,pa_pierce:1,rapid_draw:3,rapid_fire_1:1,rapid_fire_2:1,rapid_fire_3:1,rf_aimed:1,arrow_shower_1:1,arrow_shower_2:1,arrow_shower_3:1,single_arrow:1,apex_predator:1};
+const MY_BUILD={...DEFAULT_SEL};
+let S={mode:"single",off:{}};
+for(const f of [...CHAR,...FIGHT])S[f[0]]=f[3];
+for(const c of CHECKS)S[c[0]]=c[2];
+let sel={...DEFAULT_SEL};
+let baseline=null;
+const NEWDEF={vulnMax:true};for(const k of ["atk","interval","hit","crit","critDmg","damage","regen","maxMana","points","mastery","execute","ability","boss","cdr","execFrac","poisonLoss","partyVuln","ringCrit","ringUp","gripReset","gripEff"])NEWDEF[k]=S[k];
+
+// ---------- Tree rules ----------
+const has=(s,id)=>(s[id]||0)>0;
+const maxR=n=>n.t==="tier4"?(S.mastery>=60?1:0):n.m;
+const spent=s=>Object.entries(s).reduce((a,[id,r])=>a+(byId[id]?byId[id].c*r:0),0);
+function removeNode(s,id){delete s[id];for(const n of N){if(s[n.id]&&(n.p===id||n.rq.includes(id)))removeNode(s,n.id)}}
+function pathFor(s,id){
+  const n=byId[id];if(!n)return null;
+  if(has(s,id)){if(s[id]<maxR(n))return {add:{[id]:1},cost:n.c};return null}
+  const need={};
+  const want=x=>{if(has(s,x)||need[x])return true;const k=byId[x];if(maxR(k)<1)return false;if(k.p&&!want(k.p))return false;for(const r of k.rq)if(!want(r))return false;need[x]=1;return true};
+  if(!want(id))return null;
+  const ids=Object.keys(need);
+  for(const x of ids){const f=byId[x].f;if(!f)continue;for(const o of N)if(o.f===f&&o.id!==x&&(has(s,o.id)||need[o.id]))return null}
+  return {add:need,cost:ids.reduce((a,x)=>a+byId[x].c,0)};
+}
+function searchPath(s,id){if(S.party&&DEFENSIVE.has(id))return null;return pathFor(s,id)}
+function applyPath(s,p){const o={...s};for(const k in p.add)o[k]=(o[k]||0)+p.add[k];return o}
+
+// ---------- Model ----------
+function params(s){
+  const h=id=>has(s,id),rk=id=>s[id]||0;
+  const tier=f=>{for(let i=4;i>=1;i--)if(h(f+"_"+i))return i;return 0};
+  const str=["marksmans_str_1","marksmans_str_2","marksmans_str_3"].filter(h).length+(h("marksmans_str_4")?2:0);
+  const small=["marked_prey_1","marked_prey_2","marked_prey_3","marked_prey_4","sharpened_tip_1","sharpened_tip_2","sharpened_tip_3","sharpened_tip_4"].filter(h).length*.007;
+  const P={
+    atk:(S.atk+str*S.atkPerStr)*(1+(S.atkBuff||0)/100),
+    interval:S.interval/(1+(h("steady_aim")?.013:0)),
+    hit:Math.min(.95,S.hit/100+(h("eagle_eye")?.02:0)+[0,.02,.03,.05,.07][rk("keen_eye")]),
+    crit:S.crit/100+(h("wind_reader")?.013:0)+(h("apex_predator")?.10:0),
+    ringC:(S.ringCrit||0)/100*(S.ringUp||0)/100,
+    critDmg:Math.max(1,S.critDmg/100+[0,.067,.101,.134,.168][rk("rapid_draw")]),
+    dmgM:1+S.damage/100+small+(h("apex_predator")?.17:0)+(h("martyr")?.25:0),
+    abilM:1+S.ability/100, boss:S.targetBoss?1+S.boss/100:1, exec:1+S.execute/100*S.execFrac/100,
+    armor:Math.min(.95,S.armor/100), cdr:Math.min(.9,S.cdr/100), regen:S.regen/10, maxMana:S.maxMana,
+    precision:h("precision"), single:h("single_arrow"), ma:h("master_archer"), unbound:h("unbound"),
+    trueAim:h("true_aim"), eagleSight:h("eagle_sight"), hmPassive:h("hunters_mark"), venom:h("venom_tip")&&S.venomOn, ki:h("ev_lasting"),
+    abilities:[]
+  };
+  const U=P.unbound, half=U?.5:1, mm=m=>m*(U?2:1), cdDmg=b=>U?1:b*(1-P.cdr), cdSup=b=>b*(1-P.cdr);
+  let r;
+  if(r=tier("hunters_mark"))P.abilities.push({key:"HM",name:"Hunter's Mark",pct:[.89,1.01,1.14,1.27][r-1]*half,cd:cdSup(30),mana:mm([53,60,75,83][r-1]),vuln:[.13,.16,.19,.22][r-1]*(h("hm_quarry")?1.25:1),shred:[.10,.13,.16,.20][r-1]*(h("hm_exposed")?1.2:1),dur:23*(h("hm_lingering")?1.05:1),exposed:h("hm_exposed")});
+  if(r=tier("evasion"))P.abilities.push({key:"EV",name:"Evasion",cd:cdSup(30),mana:mm([30,45,60,75][r-1]),speed:[.15,.20,.25,.30][r-1],dur:[6,7,8,10][r-1]});
+  if(r=tier("arrow_shower"))P.abilities.push({key:"AS",name:"Arrow Shower",pct:[.57,.82,1.08,1.33][r-1]*half*(h("as_downpour")?1.2:1),cd:cdDmg([14,13,12,11][r-1]),mana:mm([30,45,60,75][r-1]),shred:[.04,.06,.07,.09][r-1]*(h("as_acid")?1.2:1),acid:h("as_acid")?.08:0,soak:h("as_soak")?.06:0});
+  if(r=tier("parasitic"))P.abilities.push({key:"PA",name:"Parasitic Arrow",pct:[.95,1.27,1.62,2.03][r-1]*half*(h("pa_heavy")?1.18:1),cd:cdDmg(18*(h("pa_heavy")?1.1:1)*(h("pa_quick")?.7:1)),mana:mm([45,53,68,75][r-1]),vuln:[.07,.09,.11,.13][r-1]*(h("pa_festering")?1.2:1),dot:h("pa_hemotoxin")?.11:0,pierce:h("pa_pierce")});
+  if(r=tier("piercing_shot"))P.abilities.push({key:"PS",name:"Piercing Shot",pct:[1.14,1.52,1.90,2.34][r-1]*half*(h("ps_sniper")?1.25:1),cd:cdDmg(22*(h("ps_sniper")?1.3:1)),mana:mm([53,68,83,90][r-1]),crip:h("ps_crippling"),dot:h("ps_serrated")?.11:0});
+  if(r=tier("rapid_fire"))P.abilities.push({key:"RF",name:"Rapid Fire",shots:[3,4,5,5][r-1]+(h("rf_salvo")?1:0),pct:[.57,.67,.76,.89][r-1]*half*(h("rf_overdraw")?1.18:1),cd:cdDmg(20),mana:mm([45,60,75,90][r-1]),aimed:h("rf_aimed")});
+  return P;
+}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const newT=()=>({v:{},s:{},d:{},vs:0,vu:-1,m:0,p:[]});
+function sim(P,abs,runs,dt,full){
+  const D=S.fight, aoe=S.mode==="aoe", NE=aoe?Math.max(1,S.enemies|0):1, life=aoe?Math.max(1,S.packLife):Infinity;
+  const B={auto:0,rapid:0,multishot:0,venom:0,HM:0,AS:0,PA:0,PS:0,dot:0,pois:0};
+  const A={vuln:0,shred:0,vst:0,mark:0,starved:0,casts:{},time:0};
+  for(const a of abs)A.casts[a.key]=0;
+  const common=P.dmgM*P.boss*P.exec;
+  const PV=(S.partyVuln||0)/100,VM=!!S.vulnMax;const vulnOf=(X,t)=>{let s=VM?PV:0,m=PV;for(const k in X.v){const e=X.v[k];if(e[1]>t){if(VM){if(e[0]>m)m=e[0]}else s+=e[0]}}return VM?m:s+PV};
+  const shredOf=(X,t)=>{let s=X.vu>t?X.vs*.04:0;for(const k in X.s){const e=X.s[k];if(e[1]>t)s+=e[0]}return s>1?1:s};
+  const dotOn=(X,t)=>{for(const k in X.d)if(X.d[k][1]>t)return true;return false};
+  for(let run=0;run<runs;run++){
+    const rng=mulberry(9173+run*7919);
+    let mana=P.maxMana,next=0,rfShots=0,rfUntil=-1,rf=null,evUntil=-1,evSpeed=0,count=0,respawn=life,gs=0,gsUntil=-1;
+    const gm=t=>S.grip&&t<gsUntil?1+.05*(S.gripEff/100)*gs:1;
+    const ready={};for(const a of abs)ready[a.key]=0;
+    let T=newT(),K=newT();
+    const mitOf=(X,t,kind)=>{if(kind==="pierce")return 0;if(kind==="auto"&&P.single)return 0;let m=P.armor*(1-shredOf(X,t));if(kind==="auto"&&P.trueAim)m*=.85;return m};
+    const cexp=t=>P.precision?P.critDmg:1+Math.min(1,P.crit+(P.ki&&t<evUntil?.15:0))*(P.critDmg-1);
+    const cexpA=t=>P.precision?P.critDmg:1+Math.min(1,P.crit+P.ringC+(P.ki&&t<evUntil?.15:0))*(P.critDmg-1);
+    const hitAb=(X,t,pct,pierce)=>gm(t)*P.atk*pct*common*P.abilM*(1+vulnOf(X,t))*(1-mitOf(X,t,pierce?"pierce":"ab"))*cexp(t);
+    const curInt=t=>{let i=P.interval/(1+(t<evUntil?evSpeed:0));if(rfShots>0&&t<rfUntil)i/=2;return i};
+    const cast=(a,t)=>{
+      mana-=a.mana;ready[a.key]=t+Math.max(.05,a.cd);A.casts[a.key]++;
+      if(a.key==="HM"){B.HM+=hitAb(T,t,a.pct,false);T.v.hm=[a.vuln,t+a.dur];T.s.hm=[a.shred,t+a.dur]}
+      else if(a.key==="EV"){evUntil=t+a.dur;evSpeed=a.speed}
+      else if(a.key==="AS"){B.AS+=hitAb(T,t,a.pct,false);if(NE>1)B.AS+=hitAb(K,t,a.pct,false)*(NE-1);
+        for(const X of NE>1?[T,K]:[T]){X.s.as=[a.shred,t+6];if(a.acid)X.v.acid=[a.acid,t+6];if(a.soak)X.d.soak=[a.soak,t+6]}}
+      else if(a.key==="PA"){B.PA+=hitAb(T,t,a.pct,a.pierce);T.v.pa=[a.vuln,t+10];if(a.dot)T.d.hemo=[a.dot,t+6]}
+      else if(a.key==="PS"){B.PS+=hitAb(T,t,a.pct,true);if(a.crip)T.v.crip=[.08,t+6];if(a.dot)T.d.serr=[a.dot,t+6]}
+      else if(a.key==="RF"){rfShots=a.shots;rfUntil=t+15;rf=a;if(next>t)next=t+(next-t)/2}
+    };
+    const fire=ta=>{
+      const isRF=rfShots>0&&ta<rfUntil;if(!isRF)rfShots=0;
+      const hp=P.eagleSight&&(vulnOf(T,ta)>0||shredOf(T,ta)>0||dotOn(T,ta))?1:P.hit;
+      const v=1+vulnOf(T,ta),mit=mitOf(T,ta,"auto");
+      let base,cm,bucket;
+      if(isRF){base=P.atk*rf.pct*P.abilM;cm=rf.aimed?P.critDmg:cexpA(ta);rfShots--;bucket="rapid"}
+      else{base=P.atk;cm=cexpA(ta);bucket="auto"}
+      const mark=P.hmPassive?1+.03*T.m:1;
+      const d=gm(ta)*base*common*v*(1-mit)*cm*hp*mark*(P.single?1.4:1);
+      B[bucket]+=d;count++;
+      if(P.ma&&!P.single&&count%5===0)B.multishot+=d;
+      if(P.hmPassive)T.m=Math.min(10,T.m+hp);
+      {const cp=P.precision?0:(isRF&&rf.aimed?1:Math.min(1,P.crit+P.ringC+(P.ki&&ta<evUntil?.15:0)));
+        const landed=rng()<hp,cr=landed&&rng()<cp;
+        if(S.grip){if(!landed||rng()<S.gripReset/100)gs=0;else if(cr){gs=ta<gsUntil?Math.min(3,gs+1):1;gsUntil=ta+12}}
+        if(S.poison&&cr){const dc=hp>0?d/hp/cm*P.critDmg:0;T.p.push([.03*dc,ta+5]);if(T.p.length>3)T.p.shift()}}
+      if(P.venom&&mana>=1){mana-=1;if(rng()<hp*.25){B.venom+=gm(ta)*P.atk*.096*common*v*(1-mit);T.vs=T.vu>ta?Math.min(5,T.vs+1):1;T.vu=ta+6}}
+    };
+    const steps=Math.ceil(D/dt);
+    for(let i=0;i<steps;i++){
+      const t=i*dt;
+      if(t>=respawn){T=newT();K=newT();respawn+=life}
+      mana=Math.min(P.maxMana,mana+P.regen*dt);
+      let starved=false;
+      for(const a of abs){if(t>=ready[a.key]){if(mana>=a.mana)cast(a,t);else starved=true}}
+      while(next<=t){fire(next);next+=curInt(next)}
+      if(S.poison){let ps=0;for(const e of T.p)if(e[1]>t)ps+=e[0];B.pois+=ps*(1-S.poisonLoss/100)*dt}
+      for(const X of NE>1?[T,K]:[T]){const mult=X===K?NE-1:1;
+        for(const k in X.d){const e=X.d[k];if(e[1]>t)B.dot+=gm(t)*P.atk*e[0]*common*P.abilM*(1+vulnOf(X,t))*(1-mitOf(X,t,"ab"))*dt*mult}}
+      if(full){A.vuln+=vulnOf(T,t)*dt;A.shred+=(P.single?1:shredOf(T,t))*dt;A.vst+=(T.vu>t?T.vs:0)*dt;A.mark+=T.m*dt;if(starved)A.starved+=dt}
+    }
+  }
+  const tot=D*runs;for(const k in B)B[k]/=tot;
+  const dps=Object.values(B).reduce((a,b)=>a+b,0);
+  return {dps,B,A:{vuln:A.vuln/tot,shred:A.shred/tot,vst:A.vst/tot,mark:A.mark/tot,starved:A.starved/tot,casts:A.casts}};
+}
+function combos(arr,k){const out=[];const go=(i,c)=>{if(c.length===k){out.push(c.slice());return}for(let j=i;j<arr.length;j++){c.push(arr[j]);go(j+1,c);c.pop()}};go(0,[]);return out}
+function evaluate(s,runs=24,dt=.05,full=true){
+  const P=params(s);
+  const learned=P.abilities, usable=learned.filter(a=>!S.off[a.key]&&!(S.party&&a.key==="EV"));
+  const slots=Math.max(0,S.slots|0);
+  let best=null,use=usable;
+  if(usable.length>slots){
+    for(const c of combos(usable,slots)){const r=sim(P,c,Math.max(2,Math.round(runs/3)),dt,false);if(!best||r.dps>best.dps){best=r;use=c}}
+  }
+  const res=sim(P,use,runs,dt,full);
+  res.P=P;res.use=use.map(a=>a.key);res.learned=learned;return res;
+}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>x.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+// ---------- Runs UI ----------
+const KEYS=[...CHAR,...FIGHT].map(f=>f[0]).concat(CHECKS.map(c=>c[0]));
+const MAIN={};for(const k of KEYS)MAIN[k]=S[k];
+const STORE="bowruns.v1";
+const OLD={...MAIN,cdr:20.66,atk:1138,interval:1.1441,hit:92.9,crit:58.8,critDmg:362.13,execute:61.2,damage:33.85,regen:84.8,maxMana:2206,points:57,mastery:57,ks:3,wr:0};
+const OLD58={...MAIN,cdr:20.66,atk:1144,interval:1.1337,crit:58.8,critDmg:363.63,execute:61.2,maxMana:2238,damage:34.35,points:58,mastery:58,wr:0};
+const OLD59={...MAIN,atk:1165,interval:1.1961,crit:59.55,critDmg:381.03,damage:34.85,cdr:20.66,maxMana:2287,points:59,mastery:59};
+const OLD60={...MAIN,atk:1212,crit:61.2,damage:35.4,maxMana:2320,points:60,mastery:60};
+const OLD61={...MAIN,atk:1224,crit:61.4,damage:35.9,maxMana:2353,points:61,mastery:61};
+const OLD62={...MAIN,atk:1236,regen:84.9};
+const G2={...MAIN,atk:1190,interval:1.1961,crit:61.9,damage:36.9,regen:99.9,maxMana:2419,points:63,mastery:63};
+const G64={...MAIN,atk:1142,interval:1.1961,crit:62.2,damage:37.4,regen:103.2,maxMana:2452,points:64,mastery:64,rf4:1};
+const G65={...MAIN,atk:1517,interval:1.1753,crit:65.2,critDmg:403.70,execute:85.0,ability:34.5,damage:37.9,boss:31.4,cdr:18.48,regen:6,maxMana:2786,points:64,mastery:65,rf4:1,ringCrit:0,atkBuff:20};
+const G66={...G65,atk:1487,crit:66.45,critDmg:408.62,ability:37,damage:38.6,cdr:19.24,regen:95.4,maxMana:2841,points:66,mastery:66};
+const G67={...G66,atk:1572,interval:1.1649,crit:66.4,damage:39.1,regen:6,maxMana:2875,points:67,mastery:67};
+const G68={...G67,atk:1591,damage:40.1,maxMana:2909,points:68,mastery:68};
+const G69={...G68,atk:1602,interval:1.1545,damage:40.9,maxMana:2942};
+const G70={...G69,atk:1612,damage:41.4,maxMana:2975};
+const G70B={...G70,atk:1724,interval:1.1441,crit:64.6,critDmg:417.04,damage:41.6,boss:34.3,regen:72.8,armor:34.4};
+const G71={...G70B,atk:1735,interval:1.1337,crit:67.6,critDmg:417.04,damage:42.4,boss:34.3,regen:78.6,armor:40,maxMana:3009};
+const G72={...G71,atk:1802,interval:1.1285,crit:68.1,critDmg:419.98,damage:43.1,boss:35.4,regen:86.9,armor:40,maxMana:3043};
+const G72B={...G72,atk:1840,interval:1.0662,crit:62.7,critDmg:423.85,execute:98.8,regen:90.8,maxMana:3189};
+const G72C={...G72B,atk:1889,interval:1.0527,crit:65.6,critDmg:433.72,cdr:16.35,regen:117.7,maxMana:3623};
+const G72D={...G72C,atk:1912,interval:1.0411,crit:66.7,critDmg:438.95,regen:117.7,maxMana:3670};
+const G73={...G72D,atk:1924,damage:43.9,regen:117.7,maxMana:3705};
+const G74={...G73,atk:1932,damage:44.6,regen:117.7,maxMana:3739};
+const OLDP={...MAIN,cdr:20.66,atk:1152,interval:1.2169,crit:59.3,damage:34.35,maxMana:2254,points:58,mastery:58,wr:0};
+let ST={presets:{"Main (Lv 74)":{...G74},"Main (Lv 73, Piercing Shot)":{...G73},"Main (Lv 72, new gloves)":{...G72D},"Main (Lv 72, new legs)":{...G72C},"Main (Lv 72, new Pauldrons)":{...G72B},"Main (Lv 72)":{...G72},"Main (Lv 71)":{...G71},"Main (Lv 70, new bow)":{...G70B},"Main (Lv 70)":{...G70},"Main (Lv 69)":{...G69},"Main (Lv 68)":{...G68},"Main (Lv 67)":{...G67},"Main (Lv 66)":{...G66},"Main (Lv 65)":{...G65},"Main (Lv 62)":{...MAIN},"Main (Lv 64)":{...G64},"Lv 63 (group 2, Attack aura)":{...G2},"Lv 62 (old party)":{...OLD62},"Main (Lv 61)":{...OLD61},"Main (Lv 60)":{...OLD60},"Main (Lv 59)":{...OLD59},"Lv 58 (Pauldrons)":{...OLDP},"Lv 58 (old shoulders)":{...OLD58},"Lv 57 (old)":{...OLD}},cur:"Main (Lv 74)",runs:null};
+const SEED=[
+ {n:"Phoenix Grasp, 4-person trash (Lv 42)",p:"Lv 57 (old)",grip:false,boss:false,ex:10,pl:45,len:615,bz:0,dps:16700,auto:13800,crit:89.2},
+ {n:"Strategist's Grip, 4-person trash (Lv 42)",p:"Lv 57 (old)",grip:true,boss:false,ex:10,pl:45,len:616,bz:0,dps:17400,auto:14500,crit:88.8},
+ {n:"Sky Ridge D3, 10m 8s, no Berserk (Lv 65 gear, Lapiz group)",p:"Main (Lv 65)",grip:true,boss:false,ex:10,pl:45,len:608,bz:0,dps:40900,auto:36000,crit:83.5},
+ {n:"Sky Ridge D3, 17m 41s, Berserk fired (Lv 65 gear, Lapiz group)",p:"Main (Lv 65)",grip:true,boss:false,ex:10,pl:45,len:1061,bz:45,dps:42000,auto:36900,crit:82.6},
+ {n:"20M HP Giant, Berserk fired once",p:"Lv 57 (old)",grip:true,boss:false,ex:35,pl:29,len:363,bz:45,dps:30000,auto:24000,crit:88.0}
+];
+try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&s.presets){ST=s;if(!ST.presets["Main (Lv 59)"])ST.presets["Main (Lv 59)"]={...OLD59};if(!ST.presets["Main (Lv 60)"])ST.presets["Main (Lv 60)"]={...OLD60};if(!ST.presets["Main (Lv 61)"])ST.presets["Main (Lv 61)"]={...OLD61};if(!ST.presets["Lv 63 (group 2, Attack aura)"])ST.presets["Lv 63 (group 2, Attack aura)"]={...G2};if(!ST.presets["Main (Lv 64)"]){ST.presets["Main (Lv 64)"]={...G64};ST.cur="Main (Lv 64)"}if(!ST.presets["Main (Lv 65)"]){ST.presets["Main (Lv 65)"]={...G65};ST.cur="Main (Lv 65)"}if(!ST.presets["Main (Lv 66)"]){ST.presets["Main (Lv 66)"]={...G66};ST.cur="Main (Lv 66)"}if(!ST.presets["Main (Lv 67)"]){ST.presets["Main (Lv 67)"]={...G67};ST.cur="Main (Lv 67)"}if(!ST.presets["Main (Lv 68)"]){ST.presets["Main (Lv 68)"]={...G68};ST.cur="Main (Lv 68)"}if(!ST.presets["Main (Lv 69)"])ST.presets["Main (Lv 69)"]={...G69};if(!ST.presets["Main (Lv 70)"])ST.presets["Main (Lv 70)"]={...G70};if(!ST.presets["Main (Lv 70, new bow)"])ST.presets["Main (Lv 70, new bow)"]={...G70B};if(!ST.presets["Main (Lv 71)"])ST.presets["Main (Lv 71)"]={...G71};if(!ST.presets["Main (Lv 72)"])ST.presets["Main (Lv 72)"]={...G72};if(!ST.presets["Main (Lv 72, new Pauldrons)"])ST.presets["Main (Lv 72, new Pauldrons)"]={...G72B};if(!ST.presets["Main (Lv 72, new legs)"])ST.presets["Main (Lv 72, new legs)"]={...G72C};if(!ST.presets["Main (Lv 72, new gloves)"])ST.presets["Main (Lv 72, new gloves)"]={...G72D};if(!ST.presets["Main (Lv 73, Piercing Shot)"])ST.presets["Main (Lv 73, Piercing Shot)"]={...G73};if(!ST.presets["Main (Lv 74)"]){ST.presets["Main (Lv 74)"]={...G74};ST.cur="Main (Lv 74)"}if(!ST.presets["Lv 62 (old party)"])ST.presets["Lv 62 (old party)"]={...OLD62};if(!ST.presets["Main (Lv 62)"]){ST.presets["Main (Lv 62)"]={...MAIN};ST.cur="Main (Lv 62)"}if(!ST.presets["Lv 58 (Pauldrons)"])ST.presets["Lv 58 (Pauldrons)"]={...OLDP};if(!ST.presets["Lv 58 (old shoulders)"])ST.presets["Lv 58 (old shoulders)"]={...OLD58};if(!ST.presets["Lv 57 (old)"])ST.presets["Lv 57 (old)"]={...OLD};if(ST.presets["Main (Lv 62)"]&&ST.presets["Main (Lv 62)"].atk===1236)ST.presets["Main (Lv 62)"]={...MAIN};if(ST.presets["Main (Lv 57)"]){delete ST.presets["Main (Lv 57)"];if(ST.cur==="Main (Lv 57)")ST.cur="Main (Lv 62)";ST.runs=null}}}catch(e){}
+if(!ST.runs)ST.runs=JSON.parse(JSON.stringify(SEED));
+if(!ST.runs.some(r=>r.p==="Main (Lv 65)"))ST.runs=JSON.parse(JSON.stringify(SEED.filter(r=>r.p==="Main (Lv 65)"))).concat(ST.runs);
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(ST))}catch(e){}}
+function loadPreset(){const p=ST.presets[ST.cur]||MAIN;for(const k of KEYS)S[k]=(k in p)?p[k]:MAIN[k]}
+function curVals(){const o={};for(const k of KEYS)o[k]=S[k];return o}
+function buildFields2(){
+  const mk=(host,list)=>{host.innerHTML="";for(const [k,label,unit] of list){const w=document.createElement("div");w.className="field";
+    w.innerHTML=`<label for="s-${k}"><span>${label}</span><span>${unit}</span></label><input id="s-${k}" type="number" step="any" inputmode="decimal">`;
+    const inp=w.querySelector("input");inp.value=S[k];inp.addEventListener("change",()=>{const v=parseFloat(inp.value);if(!isNaN(v)){S[k]=v;refresh()}});host.appendChild(w)}};
+  mk($("f-char"),CHAR);mk($("f-fight"),FIGHT);
+  for(const [k,label] of CHECKS){const w=document.createElement("div");w.className="field check";
+    w.innerHTML=`<input id="s-${k}" type="checkbox"><label for="s-${k}">${label}</label>`;const inp=w.querySelector("input");inp.checked=!!S[k];
+    inp.addEventListener("change",()=>{S[k]=inp.checked;refresh()});$("f-fight").appendChild(w)}
+}
+function fillFields(){for(const k of KEYS){const e=$("s-"+k);if(!e)continue;if(e.type==="checkbox")e.checked=!!S[k];else e.value=S[k]}}
+function presetOptions(){const sel=$("presetSel");sel.innerHTML="";for(const n of Object.keys(ST.presets)){const o=document.createElement("option");o.value=n;o.textContent=n;if(n===ST.cur)o.selected=true;sel.appendChild(o)}}
+const BZK=()=>({share:(S.bzkShare??100)/100});
+function selKS(){return {...sel,rapid_draw:Math.max(1,Math.round(S.ks||4)),wind_reader:S.wr?1:0,rapid_fire_4:S.rf4?1:0}}
+function runDps(r){
+  const p=ST.presets[r.p]||ST.presets[ST.cur];const keep=curVals();
+  for(const k of KEYS)S[k]=(k in p)?p[k]:MAIN[k];
+  S.grip=!!r.grip;S.targetBoss=!!r.boss;S.execFrac=+r.ex;S.poisonLoss=+r.pl;
+  const base=evaluate(selKS(),24,.05,false).dps;
+  const share=(S.bzkShare??100)/100;
+  const f=1+share*4*Math.min(1,(+r.bz||0)/Math.max(1,+r.len||1));
+  for(const k of KEYS)S[k]=keep[k];
+  return {base,pred:base*f};
+}
+let timer;
+function refresh(){clearTimeout(timer);timer=setTimeout(()=>{
+  const r=evaluate(selKS(),24,.05,true),P=r.P;
+  $("dpsBig").textContent=fmt(r.dps);
+  const duty=45/(600/(1+(S.bzkRate||0)/100)),m=1+(S.bzkShare/100)*4*duty;
+  const cells=[[`${P.interval.toFixed(3)} s`,"Attack interval"],[`${(Math.min(1,P.crit)*100).toFixed(1)}%`,"Crit chance"],[`${(P.critDmg*100).toFixed(1)}%`,"Crit damage"],[`${(P.hit*100).toFixed(1)}%`,"Hit chance"],[`${fmt(r.dps*m)} (+${((m-1)*100).toFixed(0)}%)`,"Average with Berserk"]];
+  $("eff").innerHTML=cells.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+  renderRuns()},120)}
+function renderRuns(){
+  const tb=$("runs");tb.innerHTML="";const names=Object.keys(ST.presets);
+  ST.runs.forEach((r,i)=>{
+    const res=runDps(r);const gap=r.dps?(r.dps/res.pred-1)*100:null;
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td><input class="lab" type="text" value="" aria-label="Run name"></td>
+     <td><select aria-label="Preset">${names.map(n=>`<option ${n===r.p?"selected":""}>${n}</option>`).join("")}</select></td>
+     <td><input type="checkbox" ${r.grip?"checked":""} aria-label="Strategist's Grip"></td>
+     <td><input type="checkbox" ${r.boss?"checked":""} aria-label="Boss target"></td>
+     <td><input type="number" step="any" value="${r.ex}" aria-label="Execute time %"></td>
+     <td><input type="number" step="any" value="${r.pl}" aria-label="Poison lost %"></td>
+     <td><input type="number" step="any" value="${r.len}" aria-label="Length seconds"></td>
+     <td><input type="number" step="any" value="${r.bz}" aria-label="Berserk seconds"></td>
+     <td><input type="number" step="any" value="${r.dps}" aria-label="Measured DPS"></td>
+     <td class="num"><b>${fmt(res.pred)}</b></td>
+     <td class="num err ${gap==null?"":gap>=0?"pos":"neg"}">${gap==null?"—":(gap>=0?"+":"")+gap.toFixed(1)+"%"}</td>
+     <td><input type="number" step="any" value="${r.auto}" aria-label="Measured auto average"></td>
+     <td><input type="number" step="any" value="${r.crit}" aria-label="Crit percent seen"></td>
+     <td><button class="btn" aria-label="Delete run">✕</button></td>`;
+    const q=tr.querySelectorAll("input,select");
+    q[0].value=r.n;
+    const set=(j,key,conv)=>q[j].addEventListener("change",()=>{r[key]=conv(q[j]);persist();renderRuns()});
+    set(0,"n",e=>e.value);set(1,"p",e=>e.value);set(2,"grip",e=>e.checked);set(3,"boss",e=>e.checked);
+    set(4,"ex",e=>parseFloat(e.value)||0);set(5,"pl",e=>parseFloat(e.value)||0);set(6,"len",e=>parseFloat(e.value)||0);set(7,"bz",e=>parseFloat(e.value)||0);
+    set(8,"dps",e=>parseFloat(e.value)||0);set(9,"auto",e=>parseFloat(e.value)||0);set(10,"crit",e=>parseFloat(e.value)||0);
+    tr.querySelector("button").addEventListener("click",()=>{ST.runs.splice(i,1);persist();renderRuns()});
+    tb.appendChild(tr)})}
+$("presetSel").addEventListener("change",e=>{ST.cur=e.target.value;loadPreset();fillFields();persist();refresh()});
+$("saveNew").addEventListener("click",()=>{const n=$("presetName").value.trim();if(!n)return;ST.presets[n]=curVals();ST.cur=n;$("presetName").value="";presetOptions();persist();refresh()});
+$("saveCur").addEventListener("click",()=>{ST.presets[ST.cur]=curVals();persist();refresh()});
+$("delPre").addEventListener("click",()=>{if(ST.cur==="Main (Lv 74)"||ST.cur==="Main (Lv 73, Piercing Shot)"||ST.cur==="Main (Lv 72, new gloves)"||ST.cur==="Main (Lv 72, new legs)"||ST.cur==="Main (Lv 72, new Pauldrons)"||ST.cur==="Main (Lv 72)"||ST.cur==="Main (Lv 71)"||ST.cur==="Main (Lv 70, new bow)"||ST.cur==="Main (Lv 70)"||ST.cur==="Main (Lv 69)"||ST.cur==="Main (Lv 68)"||ST.cur==="Main (Lv 67)"||ST.cur==="Main (Lv 66)"||ST.cur==="Main (Lv 65)"||ST.cur==="Main (Lv 64)"||ST.cur==="Main (Lv 62)"||ST.cur==="Lv 62 (old party)"||ST.cur==="Main (Lv 61)"||ST.cur==="Main (Lv 60)"||ST.cur==="Main (Lv 59)"||ST.cur==="Lv 57 (old)"||ST.cur==="Lv 58 (old shoulders)"||ST.cur==="Lv 58 (Pauldrons)")return;delete ST.presets[ST.cur];ST.cur="Main (Lv 62)";loadPreset();fillFields();presetOptions();persist();refresh()});
+$("addRun").addEventListener("click",()=>{ST.runs.push({n:"New run",p:ST.cur,grip:!!S.grip,boss:false,ex:S.execFrac,pl:S.poisonLoss,len:600,bz:0,dps:0,auto:0,crit:0});persist();renderRuns()});
+$("recalc").addEventListener("click",()=>{refresh()});
+$("resetRuns").addEventListener("click",()=>{ST.runs=JSON.parse(JSON.stringify(SEED));persist();renderRuns()});
+loadPreset();buildFields2();presetOptions();refresh();
+</script>
+
+<footer class="siteFtr"><span>Void Idle Tools: fan-made planners for a Single Arrow + Apex Predator Bow. Numbers are estimates from a Level 62 character.</span><span><a href="/">Home</a> · <a href="/new-player">New Player Build</a> · <a href="/bow-planner">Planner</a></span></footer>
+<div class="sdrawer" id="sdrawer" role="dialog" aria-modal="true" aria-label="All pages"><div class="sheet"><a href="/">Home</a><h3>Start here</h3><a href="/new-player">New Player Build</a><h3>Bow tree</h3><a href="/bow-planner">Bow Planner</a><a href="/bow-runs" aria-current="page">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/bow-build">Bow Build Guide</a><h3>General tree</h3><a href="/general-planner">General Planner</a><a href="/general-roadmap">General Roadmap</a><a href="/general-endgame">General Endgame</a><h3>Display</h3><a href="#" data-themebtn onclick="return false">Switch light or dark theme</a></div></div>
+<nav class="bnav" aria-label="Quick links"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a><a href="/new-player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><span>Start</span></a><a href="/bow-planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg><span>Planner</span></a><a href="/bow-build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg><span>Guide</span></a><button type="button" data-menu aria-label="All pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button></nav>
+<script src="site.js" defer></script>
+</body>
+</html>
