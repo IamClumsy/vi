@@ -151,10 +151,7 @@ ol.steps li:first-child{border-top:0}
  <header class="top"><div><div class="eyebrow">Void Idle · The Patient Hunter</div><h1>Bow <span class="tag">Roadmap</span></h1><p class="sub">Your 80-point build (Overdraw and Downpour bought, Hunter's Mark I refunded) and the next 4 points in the order to spend them (81 to 84).</p></div></header>
  <div class="main">
   <div>
-   <div class="treehead"><div class="legend"><span class="l-sel">Taken now</span><span class="l-plan">Next 9 points (number = the point you spend it on)</span><span class="l-multi">More than 1 point</span></div></div>
-   <div class="root" id="root"></div>
-   <div class="cols" id="cols"></div>
-   <div class="caps"><div class="grp"><div class="gt">Capstone</div><div class="row" id="cap"></div></div></div>
+   <div id="treemap"></div>
   </div>
   <div class="rail">
    <div class="card hero"><div class="eyebrow">AoE DPS · planner (3 enemies, 15 s packs, boss damage on)</div>
@@ -167,6 +164,7 @@ ol.steps li:first-child{border-top:0}
   </div>
  </div>
 </div>
+<script src="treemap.js"></script>
 <script>
 const NODES={
  venom_tip:["Venom Tip",1,"1 pt"],arrow_shower_1:["Arrow Shower I",1],arrow_shower_2:["Arrow Shower II",2],arrow_shower_3:["Arrow Shower III",3],single_arrow:["Single Arrow",8],wind_reader:["Wind Reader",1],rf_overdraw:["Overdraw",2],ps_serrated:["Serrated",2],as_downpour:["Downpour",2],arrow_shower_4:["Arrow Shower IV",5],piercing_shot_2:["Piercing Shot II",3],piercing_shot_3:["Piercing Shot III",4],parasitic_4:["Parasitic Arrow IV",5],pa_hemotoxin:["Hemotoxin",2],sharpened_tip_3:["Sharpened Tip III",1],sharpened_tip_4:["Sharpened Tip IV",1],
@@ -194,23 +192,7 @@ function node(id){const [nm,c]=NODES[id],r=TAKEN[id]||0,st=stepsFor(id),mx=MAXR[
 const PARENT={rf_overdraw:"rapid_fire_2",ps_serrated:"piercing_shot_2",as_downpour:"arrow_shower_2",arrow_shower_4:"arrow_shower_3",piercing_shot_2:"piercing_shot_1",piercing_shot_3:"piercing_shot_2",parasitic_4:"parasitic_3",pa_hemotoxin:"parasitic_2",sharpened_tip_3:"sharpened_tip_2",sharpened_tip_4:"sharpened_tip_3",marksmans_str_1:"arrow_shower_1",marksmans_str_2:"marksmans_str_1",marksmans_str_3:"marksmans_str_2",marksmans_str_4:"marksmans_str_3",eagle_sight:"marksmans_str_4",piercing_shot_1:"arrow_shower_2",hm1:"parasitic_2",hm2:"hm1",quarry:"hm2",arrow_shower_1:"venom_tip",arrow_shower_2:"arrow_shower_1",arrow_shower_3:"arrow_shower_2",single_arrow:"arrow_shower_3",wind_reader:"arrow_shower_1",keen_eye:"venom_tip",eagle_eye:"keen_eye",marked_prey_1:"keen_eye",marked_prey_2:"marked_prey_1",marked_prey_3:"marked_prey_2",marked_prey_4:"marked_prey_3",hunters_mark:"marked_prey_4",parasitic_1:"keen_eye",parasitic_2:"parasitic_1",parasitic_3:"parasitic_2",pa_pierce:"parasitic_3",rapid_draw:"venom_tip",steady_aim:"rapid_draw",sharpened_tip_1:"rapid_draw",sharpened_tip_2:"sharpened_tip_1",rapid_fire_1:"rapid_draw",rapid_fire_2:"rapid_fire_1",rapid_fire_3:"rapid_fire_2",rapid_fire_4:"rapid_fire_3",rf_aimed:"rapid_fire_2"};
 const stepIds=s=>s.ids;
 
-const kidsOf={};Object.keys(NODES).forEach(id=>{const p=PARENT[id];if(p)(kidsOf[p]=kidsOf[p]||[]).push(id)});
-const shownB=id=>TAKEN[id]||stepsFor(id).length||(kidsOf[id]||[]).some(shownB);
-const subIds=(id,o=[])=>{o.push(id);(kidsOf[id]||[]).forEach(k=>subIds(k,o));return o};
-const sz=id=>subIds(id).filter(shownB).length;
-function renderB(id,host){if(!shownB(id))return;host.appendChild(node(id));
- const ks=(kidsOf[id]||[]).filter(shownB);if(!ks.length)return;
- const cont=[...ks].sort((a,b)=>sz(b)-sz(a))[0];
- ks.filter(k=>k!==cont).forEach(k=>{const w=document.createElement("div");w.className="hang";const t=document.createElement("div");t.className="hangtag";t.textContent="branch";w.appendChild(t);renderB(k,w);host.appendChild(w)});
- renderB(cont,host)}
-const COLNAME={arrow_shower_1:"Arrow Shower path",keen_eye:"Keen Eye path",rapid_draw:"Killing Shot path"};
-$("root").innerHTML='<span class="eyebrow">Root</span>';$("root").appendChild(node("venom_tip"));
-(kidsOf.venom_tip||[]).filter(shownB).forEach(cid=>{const ids=subIds(cid);const c=document.createElement("div");c.className="col";
- const pts=ids.reduce((a,id)=>a+(TAKEN[id]||0)*NODES[id][1],0);
- const add=STEPS.reduce((a,s,i)=>a+(stepIds(s).some(x=>ids.includes(x))?s.c:0),0);
- c.innerHTML=`<div class="colhead"><h2>${COLNAME[cid]}</h2><span class="pts">${pts} pts${add?` <span style="color:var(--gain)">+${add}</span>`:""}</span></div>`;
- const g=document.createElement("div");g.className="chainv";renderB(cid,g);c.appendChild(g);$("cols").appendChild(c)});
-$("cap").appendChild(node("apex_predator"));
+TreeMap.bow($("treemap"),{taken:TAKEN,pts:PTS,next:8});
 let prev=BASE;$("steps").innerHTML=STEPS.map((s,i)=>{const gain=(s.dps/prev-1)*100;prev=s.dps;
  return `<li><span class="n">${i+1}</span><span class="nm2">${s.n}</span><span class="g">+${gain.toFixed(1)}%</span><span class="pt">points ${s.pts}</span><span class="dps">${s.dps.toLocaleString()} DPS</span><span class="d">${s.why}</span></li>`}).join("");
 $("pbp").innerHTML=PBP.map(x=>{const s=STEPS[x.step];const part=x.c>1?` (${x.k}/${x.c})`:"";const end=x.last?s.dps.toLocaleString()+" DPS":"";return `<li><span class="pn">${x.p}</span><span class="pm">${NODES[x.id][0]}${part}</span><span class="pg">${end}</span></li>`}).join("");

@@ -148,8 +148,7 @@ ol.steps li:first-child{border-top:0}
  <header class="top"><div><div class="eyebrow">Void Idle · Path of Force</div><h1>General <span class="tag">Roadmap</span></h1><p class="sub">Your 82-point General tree, and the next 6 points in the order to spend them (points 83 to 88).</p></div></header>
  <div class="main">
   <div>
-   <div class="treehead"><div class="legend"><span class="l-mine">Taken now</span><span class="l-plan">Planned (number = the point you spend it on)</span><span class="l-multi">More than 1 point</span></div></div>
-   <div class="cols" id="cols" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div>
+   <div id="treemap"></div>
   </div>
   <div class="rail">
    <div class="card hero"><div class="eyebrow">AoE DPS · planner (3 enemies, boss damage on)</div>
@@ -168,6 +167,7 @@ ol.steps li:first-child{border-top:0}
 .hangtag{font:600 .6rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .leafwrap{margin-left:14px;display:flex;flex-direction:column;gap:6px}
 </style>
+<script src="treemap.js"></script>
 <script>
 
 // ---------- data ----------
@@ -240,38 +240,7 @@ $("pbp").innerHTML=GPBP.map(x=>{const n=byId[x.id];return `<li><span class="pn">
 if(spent2(rr)!==84)console.warn("end points",spent2(rr));
 const endD=dps2(rr);$("dpsEnd").textContent=Math.round(endD).toLocaleString();
 $("dpsUp").textContent="+"+((endD/ANCHOR.dps-1)*100).toFixed(1)+"% over your Lv 82 build ("+ANCHOR.dps.toLocaleString()+")";
-function nodeEl(id){const n=byId[id],mx=maxOf(id),mine=MYR[id],pl=(planned[id]||[]).length;
- const b=document.createElement("div");b.className="node "+(pl?"plan":"mine");
- const eff=n.type==="aim"?"hit capped":TYPES[n.type].txt.replace(" (capped at 95%)","");
- b.innerHTML=`<span class="nm">${n.label}</span><span class="meta">${mine+pl}/${mx} · ${eff}</span><span class="pips">${Array.from({length:mx},(_,i)=>`<i class="${i<mine?"mine":i<mine+pl?"plan":""}"></i>`).join("")}</span>`;
- if(pl){const bd=document.createElement("span");bd.className="badge";const st=[...new Set(planned[id])];bd.textContent=grng(GPT[id]||[]);b.appendChild(bd)}
- if(mine+pl>1)b.classList.add('multi');
- return b}
-const laneOf=id=>id.split("_")[0];
-const isLeaf=id=>/_L\d+$/.test(id);
-const shown=id=>(MYR[id]>0)||planned[id]||(kids[id]||[]).some(shown);
-function addPts(id){let t=(planned[id]||[]).length;(kids[id]||[]).forEach(k=>t+=addPts(k));return t}
-function curPts(id){let t=MYR[id]||0;(kids[id]||[]).forEach(k=>t+=curPts(k));return t}
-function renderBranch(id,host){
-  if(!shown(id))return;
-  host.appendChild(nodeEl(id));
-  const ks=(kids[id]||[]).filter(shown);
-  const lane=laneOf(id);
-  const branches=ks.filter(k=>laneOf(k)!==lane),cont=ks.filter(k=>laneOf(k)===lane&&!isLeaf(k)),leaves=ks.filter(k=>laneOf(k)===lane&&isLeaf(k));
-  branches.forEach(k=>{const w=document.createElement("div");w.className="hang";const tag=document.createElement("div");tag.className="hangtag";tag.textContent="branch";w.appendChild(tag);renderBranch(k,w);host.appendChild(w)});
-  cont.forEach(k=>renderBranch(k,host));
-  leaves.forEach(k=>{const w=document.createElement("div");w.className="leafwrap";renderBranch(k,w);host.appendChild(w)});
-}
-const topEl=document.createElement("div");topEl.className="root";topEl.style.cssText="flex-direction:row;justify-content:center;gap:10px;margin-bottom:14px";
-const tw=document.createElement("div");tw.style.width="170px";tw.appendChild(nodeEl("inner"));const tw2=document.createElement("div");tw2.style.width="170px";tw2.appendChild(nodeEl("pof"));topEl.appendChild(tw);topEl.appendChild(tw2);
-$("cols").parentNode.insertBefore(topEl,$("cols"));
-$("cols").style.gridTemplateColumns="repeat(auto-fit,minmax(215px,1fr))";
-(kids["pof"]||[]).forEach((cid,i)=>{
- const c=document.createElement("div");c.className="col";
- const add=addPts(cid);
- c.innerHTML=`<div class="colhead"><h2>Column ${i+1}</h2><span class="pts">${curPts(cid)} pts${add?` <span style="color:var(--gain)">+${add}</span>`:""}</span></div>`;
- const g=document.createElement("div");g.className="chainv";renderBranch(cid,g);c.appendChild(g);$("cols").appendChild(c)});
-
+TreeMap.general($("treemap"),{my:MYR,pts:GPT,next:8});
 </script>
 
 <footer class="siteFtr"><span>Void Idle Tools: fan-made planners for a Single Arrow + Apex Predator Bow. Numbers are estimates.</span><span><a href="/">Home</a> · <a href="/new-player">New Player Build</a> · <a href="/bow-planner">Planner</a></span></footer>

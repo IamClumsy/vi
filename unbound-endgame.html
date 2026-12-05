@@ -145,16 +145,13 @@ ol.steps li:first-child{border-top:0}
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="siteHdr"><div class="in"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3c8 2 12 8 12 18M6 3c0 8 4 14 12 18M4 12h14m-3-3 3 3-3 3"/></svg> Void Idle Tools</a><nav aria-label="Site"><a href="/new-player">Start</a><a href="/bow-planner">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/unbound-roadmap">Unbound Roadmap</a><a href="/unbound-endgame" aria-current="page">Unbound Endgame</a><a href="/unbound-roadmap">Unbound Roadmap</a><a href="/unbound-endgame" aria-current="page">Unbound Endgame</a><a href="/bow-build">Bow Guide</a><a href="/general-planner">Gen Planner</a><a href="/general-roadmap">Gen Roadmap</a><a href="/general-endgame">Gen Endgame</a><a href="/unbound-general-planner">Unbound Gen Planner</a><a href="/unbound-general-roadmap">Unbound Gen Roadmap</a><a href="/unbound-general-endgame">Unbound Gen Endgame</a></nav><div class="tools"><button type="button" class="sbtn" data-themebtn aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="lbl">Light</span></button></div></div></header>
+<header class="siteHdr"><div class="in"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3c8 2 12 8 12 18M6 3c0 8 4 14 12 18M4 12h14m-3-3 3 3-3 3"/></svg> Void Idle Tools</a><nav aria-label="Site"><a href="/new-player">Start</a><a href="/bow-planner">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/unbound-roadmap">Unbound Roadmap</a><a href="/unbound-endgame" aria-current="page">Unbound Endgame</a><a href="/bow-build">Bow Guide</a><a href="/general-planner">Gen Planner</a><a href="/general-roadmap">Gen Roadmap</a><a href="/general-endgame">Gen Endgame</a><a href="/unbound-general-planner">Unbound Gen Planner</a><a href="/unbound-general-roadmap">Unbound Gen Roadmap</a><a href="/unbound-general-endgame">Unbound Gen Endgame</a></nav><div class="tools"><button type="button" class="sbtn" data-themebtn aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="lbl">Light</span></button></div></div></header>
 
 <div class="wrap">
  <header class="top"><div><div class="eyebrow">Void Idle · The Patient Hunter</div><h1>Unbound <span class="tag">Endgame</span></h1><p class="sub">Your 85-point Unbound build on the Lv 85 Hivewasp Bow: Unbound + Apex Predator, Parasitic Arrow, Hunter's Mark, Arrow Shower and Piercing Shot, with the Tide-Bound and Frostheart rings, six runes, 14% armor pen and three party attack auras (about +3% DPS, a rough figure). Below are the points to spend next (86 to 112), ranked with Unbound weights.</p></div></header>
  <div class="main">
   <div>
-   <div class="treehead"><div class="legend"><span class="l-sel">Taken now</span><span class="l-plan">Next points (number = the point you spend it on)</span><span class="l-multi">More than 1 point</span></div></div>
-   <div class="root" id="root"></div>
-   <div class="cols" id="cols"></div>
-   <div class="caps"><div class="grp"><div class="gt">Capstone</div><div class="row" id="cap"></div></div></div>
+   <div id="treemap"></div>
   </div>
   <div class="rail">
    <div class="card hero"><div class="eyebrow">AoE DPS · planner (3 enemies, 15 s packs, boss damage on)</div>
@@ -166,6 +163,7 @@ ol.steps li:first-child{border-top:0}
   </div>
  </div>
 </div>
+<script src="treemap.js"></script>
 <script>
 const NODES={"marksmans_str_1": ["Marksman's Strength I", 1], "marksmans_str_2": ["Marksman's Strength II", 1], "marksmans_str_3": ["Marksman's Strength III", 1], "marksmans_str_4": ["Marksman's Strength IV", 1], "eagle_sight": ["Eagle Sight", 3], "venom_tip": ["Venom Tip", 1], "arrow_shower_1": ["Arrow Shower I", 1], "arrow_shower_2": ["Arrow Shower II", 2], "arrow_shower_3": ["Arrow Shower III", 3], "arrow_shower_4": ["Arrow Shower IV", 5], "as_downpour": ["Downpour", 2], "piercing_shot_1": ["Piercing Shot I", 2], "piercing_shot_2": ["Piercing Shot II", 3], "piercing_shot_3": ["Piercing Shot III", 4], "piercing_shot_4": ["Piercing Shot IV", 5], "ps_sniper": ["Sniper", 2], "wind_reader": ["Wind Reader", 1], "unbound": ["Unbound", 8], "keen_eye": ["Keen Eye", 1], "marked_prey_1": ["Marked Prey I", 1], "marked_prey_2": ["Marked Prey II", 1], "marked_prey_3": ["Marked Prey III", 1], "marked_prey_4": ["Marked Prey IV", 1], "hunters_mark": ["Hunter's Mark (passive)", 3], "parasitic_1": ["Parasitic Arrow I", 2], "parasitic_2": ["Parasitic Arrow II", 3], "parasitic_3": ["Parasitic Arrow III", 4], "parasitic_4": ["Parasitic Arrow IV", 5], "pa_pierce": ["Pierce", 2], "hunters_mark_1": ["Hunter's Mark I", 2], "hunters_mark_2": ["Hunter's Mark II", 3], "hunters_mark_3": ["Hunter's Mark III", 4], "hunters_mark_4": ["Hunter's Mark IV", 5], "hm_quarry": ["Quarry", 2], "rapid_draw": ["Killing Shot", 1], "steady_aim": ["Steady Aim", 1], "sharpened_tip_1": ["Sharpened Tip I", 1], "sharpened_tip_2": ["Sharpened Tip II", 1], "sharpened_tip_3": ["Sharpened Tip III", 1], "sharpened_tip_4": ["Sharpened Tip IV", 1], "rapid_fire_1": ["Rapid Fire I", 2], "rapid_fire_2": ["Rapid Fire II", 3], "rapid_fire_3": ["Rapid Fire III", 4], "apex_predator": ["Apex Predator", 8]};
 const TAKEN={"venom_tip": 1, "keen_eye": 1, "rapid_draw": 1, "as_downpour": 1, "parasitic_1": 1, "parasitic_2": 1, "parasitic_3": 1, "parasitic_4": 1, "hunters_mark_1": 1, "hunters_mark_2": 1, "hunters_mark_3": 1, "hm_quarry": 1, "wind_reader": 1, "ps_sniper": 1, "rapid_fire_1": 1, "rapid_fire_2": 1, "rapid_fire_3": 1, "arrow_shower_1": 1, "arrow_shower_2": 1, "arrow_shower_3": 1, "arrow_shower_4": 1, "pa_pierce": 1, "piercing_shot_1": 1, "piercing_shot_2": 1, "piercing_shot_3": 1, "piercing_shot_4": 1, "unbound": 1, "apex_predator": 1};
@@ -193,23 +191,7 @@ function node(id){const [nm,c]=NODES[id],r=TAKEN[id]||0,st=stepsFor(id),mx=MAXR[
 const PARENT={"marksmans_str_1": "arrow_shower_1", "marksmans_str_2": "marksmans_str_1", "marksmans_str_3": "marksmans_str_2", "marksmans_str_4": "marksmans_str_3", "eagle_sight": "marksmans_str_4", "arrow_shower_1": "venom_tip", "arrow_shower_2": "arrow_shower_1", "arrow_shower_3": "arrow_shower_2", "arrow_shower_4": "arrow_shower_3", "as_downpour": "arrow_shower_2", "piercing_shot_1": "arrow_shower_2", "piercing_shot_2": "piercing_shot_1", "piercing_shot_3": "piercing_shot_2", "piercing_shot_4": "piercing_shot_3", "ps_sniper": "piercing_shot_2", "wind_reader": "arrow_shower_1", "unbound": "arrow_shower_3", "keen_eye": "venom_tip", "marked_prey_1": "keen_eye", "marked_prey_2": "marked_prey_1", "marked_prey_3": "marked_prey_2", "marked_prey_4": "marked_prey_3", "hunters_mark": "marked_prey_4", "parasitic_1": "keen_eye", "parasitic_2": "parasitic_1", "parasitic_3": "parasitic_2", "parasitic_4": "parasitic_3", "pa_pierce": "parasitic_3", "hunters_mark_1": "parasitic_2", "hunters_mark_2": "hunters_mark_1", "hunters_mark_3": "hunters_mark_2", "hunters_mark_4": "hunters_mark_3", "hm_quarry": "hunters_mark_2", "rapid_draw": "venom_tip", "steady_aim": "rapid_draw", "sharpened_tip_1": "rapid_draw", "sharpened_tip_2": "sharpened_tip_1", "sharpened_tip_3": "sharpened_tip_2", "sharpened_tip_4": "sharpened_tip_3", "rapid_fire_1": "rapid_draw", "rapid_fire_2": "rapid_fire_1", "rapid_fire_3": "rapid_fire_2"};
 const stepIds=s=>s.ids;
 
-const kidsOf={};Object.keys(NODES).forEach(id=>{const p=PARENT[id];if(p)(kidsOf[p]=kidsOf[p]||[]).push(id)});
-const shownB=id=>TAKEN[id]||stepsFor(id).length||(kidsOf[id]||[]).some(shownB);
-const subIds=(id,o=[])=>{o.push(id);(kidsOf[id]||[]).forEach(k=>subIds(k,o));return o};
-const sz=id=>subIds(id).filter(shownB).length;
-function renderB(id,host){if(!shownB(id))return;host.appendChild(node(id));
- const ks=(kidsOf[id]||[]).filter(shownB);if(!ks.length)return;
- const cont=[...ks].sort((a,b)=>sz(b)-sz(a))[0];
- ks.filter(k=>k!==cont).forEach(k=>{const w=document.createElement("div");w.className="hang";const t=document.createElement("div");t.className="hangtag";t.textContent="branch";w.appendChild(t);renderB(k,w);host.appendChild(w)});
- renderB(cont,host)}
-const COLNAME={arrow_shower_1:"Arrow Shower + Unbound path",keen_eye:"Keen Eye path",rapid_draw:"Killing Shot path"};
-$("root").innerHTML='<span class="eyebrow">Root</span>';$("root").appendChild(node("venom_tip"));
-(kidsOf.venom_tip||[]).filter(shownB).forEach(cid=>{const ids=subIds(cid);const c=document.createElement("div");c.className="col";
- const pts=ids.reduce((a,id)=>a+(TAKEN[id]||0)*NODES[id][1],0);
- const add=STEPS.reduce((a,s,i)=>a+(stepIds(s).some(x=>ids.includes(x))?s.c:0),0);
- c.innerHTML=`<div class="colhead"><h2>${COLNAME[cid]}</h2><span class="pts">${pts} pts${add?` <span style="color:var(--gain)">+${add}</span>`:""}</span></div>`;
- const g=document.createElement("div");g.className="chainv";renderB(cid,g);c.appendChild(g);$("cols").appendChild(c)});
-$("cap").appendChild(node("apex_predator"));
+TreeMap.bow($("treemap"),{taken:TAKEN,pts:PTS,next:8});
 let prev=BASE;$("steps").innerHTML=STEPS.map((s,i)=>{const gain=(s.dps/prev-1)*100;prev=s.dps;
  return `<li><span class="n">${i+1}</span><span class="nm2">${s.n}</span><span class="g">+${gain.toFixed(1)}%</span><span class="pt">points ${s.pts}</span><span class="dps">${s.dps.toLocaleString()} DPS</span><span class="d">${s.why}</span></li>`}).join("");
 $("pbp").innerHTML=PBP.map(x=>{const s=STEPS[x.step];const part=x.c>1?` (${x.k}/${x.c})`:"";const end=x.last?s.dps.toLocaleString()+" DPS":"";return `<li><span class="pn">${x.p}</span><span class="pm">${NODES[x.id][0]}${part}</span><span class="pg">${end}</span></li>`}).join("");
