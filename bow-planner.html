@@ -250,7 +250,7 @@ details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{m
       <div class="card" id="cmpCard">
         <div class="eyebrow">Setups on this sheet</div>
         <div class="legendrows" id="cmpRows" style="grid-template-columns:1fr auto auto"><span class="note">Working…</span></div>
-        <p class="note" style="margin-top:8px">Rows 1 and 2 are your two saved loadouts, each with the sheet it was recorded on (Lv 83 and Lv 82). Rows 3 and 4 hold the sheet fixed to show what the tree and the ring effects add. Your logs ran about 22% above the planner on the Single Arrow loadout and about 3% below it on Unbound.</p>
+        <p class="note" style="margin-top:8px">Rows 1 and 2 are your two saved loadouts, each with the sheet it was recorded on (Lv 86 and Lv 82). Rows 3 and 4 hold the sheet fixed to show what the tree and the ring effects add. Your logs ran about 22% above the planner on the Single Arrow loadout and about 3% below it on Unbound.</p>
       </div>
 
       <div class="card" id="parkCard">
@@ -410,7 +410,7 @@ for(const f of [...CHAR,...FIGHT])S[f[0]]=f[3];
 for(const c of CHECKS)S[c[0]]=c[2];
 let sel={...DEFAULT_SEL};
 let baseline=null;
-const SHEET_U={atk:4718,interval:1.00656,crit:68.5,critDmg:486.29,execute:106.9,ability:34.3,damage:47.9,boss:10,cdr:8.53,regen:83.8,maxMana:6343,points:82,tide:true,frost:true,volley:20,armorPen:14,auraDps:3};
+const SHEET_U={atk:4644,interval:0.96,crit:68.7,critDmg:486.32,execute:106.9,ability:34.3,damage:47.8,boss:17,cdr:8.53,regen:83.8,maxMana:8538,points:85,tide:true,frost:true,volley:20,armorPen:14,auraDps:3};
 const SHEET_REF={atk:3527,interval:0.9984,crit:66.5,critDmg:469.59,execute:78.3,ability:34.3,damage:46.5,boss:23.9,cdr:8.53,regen:83.1,maxMana:6301,points:82,tide:true,frost:true,volley:0,armorPen:0,auraDps:3};
 const SHEET_SA={atk:3521.65,interval:1.0066,crit:73.8,critDmg:500.09,execute:72.5,ability:38.6,damage:49.3,boss:36.0,cdr:14.18,regen:6.2,maxMana:5989,points:80,tide:false,frost:false,volley:0,armorPen:0,auraDps:0};
 const NEWDEF={vulnMax:true};for(const k of ["atk","interval","hit","crit","critDmg","damage","regen","maxMana","points","mastery","execute","ability","boss","cdr","execFrac","poisonLoss","partyVuln","ringCrit","atkBuff","ringUp","gripReset","gripEff","bzkShare"])NEWDEF[k]=S[k];
@@ -782,7 +782,7 @@ function changed(){save();renderTree();renderResults();clearTimeout(recalcTimer)
 function setMode(m){S.mode=m;$("m-single").setAttribute("aria-pressed",m==="single");$("m-aoe").setAttribute("aria-pressed",m==="aoe");changed()}
 $("m-single").addEventListener("click",()=>setMode("single"));$("m-aoe").addEventListener("click",()=>setMode("aoe"));
 function loadLoadout(tree,sheet,msg){Object.assign(S,sheet);sel={...tree};S.off={};focusId=null;buildFields();changed();note(msg)}
-$("mineBtn").addEventListener("click",()=>loadLoadout(DEFAULT_SEL,SHEET_U,"Loaded the Unbound loadout and its Lv 85 sheet."));
+$("mineBtn").addEventListener("click",()=>loadLoadout(DEFAULT_SEL,SHEET_U,"Loaded the Unbound loadout and its Lv 86 sheet."));
 $("saBtn").addEventListener("click",()=>loadLoadout(OLD_BUILD,SHEET_SA,"Loaded the Single Arrow loadout and its Lv 82 sheet."));
 $("resetBtn").addEventListener("click",()=>{sel={venom_tip:1};focusId=null;changed()});
 $("pinBtn").addEventListener("click",()=>{baseline={dps:last.dps,mode:S.mode};changed();note("Baseline saved. Changes now show against it.")});
