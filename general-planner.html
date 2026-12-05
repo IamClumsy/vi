@@ -111,7 +111,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;text-align:right;font:500 .88rem 
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="siteHdr"><div class="in"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3c8 2 12 8 12 18M6 3c0 8 4 14 12 18M4 12h14m-3-3 3 3-3 3"/></svg> Void Idle Tools</a><nav aria-label="Site"><a href="/new-player">Start</a><a href="/bow-planner">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/bow-build">Bow Guide</a><a href="/general-planner" aria-current="page">Gen Planner</a><a href="/general-roadmap">Gen Roadmap</a><a href="/general-endgame">Gen Endgame</a></nav><div class="tools"><button type="button" class="sbtn" data-themebtn aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="lbl">Light</span></button></div></div></header>
+<header class="siteHdr"><div class="in"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3c8 2 12 8 12 18M6 3c0 8 4 14 12 18M4 12h14m-3-3 3 3-3 3"/></svg> Void Idle Tools</a><nav aria-label="Site"><a href="/new-player">Start</a><a href="/bow-planner">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/unbound-roadmap">Unbound Roadmap</a><a href="/unbound-endgame">Unbound Endgame</a><a href="/bow-build">Bow Guide</a><a href="/general-planner" aria-current="page">Gen Planner</a><a href="/general-roadmap">Gen Roadmap</a><a href="/general-endgame">Gen Endgame</a><a href="/unbound-general-planner">Unbound Gen Planner</a><a href="/unbound-general-roadmap">Unbound Gen Roadmap</a><a href="/unbound-general-endgame">Unbound Gen Endgame</a></nav><div class="tools"><button type="button" class="sbtn" data-themebtn aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="lbl">Light</span></button></div></div></header>
 
 
 <div class="wrap">
@@ -151,7 +151,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;text-align:right;font:500 .88rem 
 
   <aside class="rail">
     <div class="panel">
-      <div class="eyebrow">Estimated DPS (single target)</div>
+      <div class="eyebrow">Estimated DPS (AoE, boss damage on)</div>
       <div class="big" id="dps">0 <small>DPS</small></div>
       <div class="delta" id="dpsd"></div>
       <dl class="kv" id="kv"></dl>
@@ -210,7 +210,7 @@ dl.kv dt{color:var(--muted)} dl.kv dd{margin:0;text-align:right;font:500 .88rem 
     </div>
     <aside class="rail">
       <div class="panel">
-        <div class="eyebrow">Estimated DPS (single target, party)</div>
+        <div class="eyebrow">Estimated DPS (AoE, boss damage on, party)</div>
         <div class="big" id="qtDps">0 <small>DPS</small></div>
         <div class="delta" id="qtDelta"></div>
         <dl class="kv" id="qtKv"></dl>
@@ -243,7 +243,7 @@ const TYPES={
   pof:{name:"Path of Force",max:1,fx:{dmg:.5},txt:"+0.5% damage"},
   inner:{name:"Inner Focus",max:4,fx:{dmg:1},txt:"+1% damage"}
 };
-const ANCHOR={dps:54649,crit:76.7,cd:455.73,interval:1.0};
+const ANCHOR={dps:177478,crit:89.3,cd:511.95,interval:0.97};
 const K={dmgBase:152,cd:.00255,crit:.00622,spd:.00342};
 const N=[],byId={},kids={};
 function add(id,type,parent,my,label){const n={id,type,parent,my,label:label||TYPES[type].name};N.push(n);byId[id]=n;(kids[parent]=kids[parent]||[]).push(id);return id}
@@ -257,24 +257,24 @@ function lane(key,title,parent,chain,leaves,row){
   LANES.push({key,title,parent,ids,lv,row});
 }
 const P="power",A="aim",E="edge",M="malice",H="haste";
-lane("c1","Column 1","pof",[[P,2],[A,1],[E,2],[M,2],[H,1],[P,2],[A,1],[E,1,"Edge Path"],[E,1],[E,1]],[[H,0],[A,0]],"main");
-lane("c2","Column 2","pof",[[E,1],[M,2],[H,1],[P,2],[H,0],[P,0]],[],"main");
+lane("c1","Column 1","pof",[[P,2],[A,1],[E,2],[M,2],[H,1],[P,2],[A,1],[E,2,"Edge Path"],[E,2],[E,2]],[[H,0],[A,0]],"main");
+lane("c2","Column 2","pof",[[E,2],[M,2],[H,1],[P,2],[H,0],[P,0]],[],"main");
 lane("c3","Column 3","pof",[["hastefocus",1],[A,1],[M,2],[P,2]],[],"main");
-lane("c4","Column 4","pof",[["powerfocus",1],[E,1],[H,0],[A,0]],[],"main");
+lane("c4","Column 4","pof",[["powerfocus",1],[E,2],[H,0],[A,0]],[],"main");
 lane("c5","Column 5","pof",[[A,1],[E,1],[M,2],[H,1],[P,2],[A,1]],[],"main");
-lane("c2b","Column 2 branch","c2_3",[[A,1],[E,1],[M,2],[M,2,"Malice Path"],[M,2],[M,2]],[[E,0],[P,2]],"branch");
+lane("c2b","Column 2 branch","c2_3",[[A,1],[E,2],[M,2],[M,2,"Malice Path"],[M,2],[M,2]],[[E,0],[P,2]],"branch");
 lane("c1m","Column 1 side branch","c1_3",[[E,2],[M,2]],[],"branch");
 lane("c1a","Aim Path branch","c1_6",[[A,0,"Aim Path"],[A,0],[A,0]],[[M,0],[P,0]],"branch");
 lane("c2c","Edge Path branch","c2b_2",[[E,2,"Edge Path"],[E,2],[E,0]],[[H,0],[A,0]],"branch");
 lane("c5b","Column 5 branch","c5_3",[[M,2],[H,0]],[],"branch");
 lane("c5c","Right branch","c5_5",[[E,2]],[],"branch");
 lane("c5d","Haste Path","c5c_0",[[H,1,"Haste Path"],[H,1],[H,1]],[[A,0],[M,2]],"branch");
-lane("c5e","Power Path","c5c_0",[[P,2,"Power Path"],[P,1],[P,1]],[[E,0],[H,0]],"branch");
+lane("c5e","Power Path","c5c_0",[[P,2,"Power Path"],[P,2],[P,2]],[[E,0],[H,0]],"branch");
 
 const isPath=n=>false;const mult=n=>isPath(n)?2:1;
 const MY={};N.forEach(n=>MY[n.id]=n.my);
 const maxOf=id=>TYPES[byId[id].type].max;
-let R={},POINTS=74,mode="add";
+let R={},POINTS=82,mode="add";
 try{const s=JSON.parse(localStorage.getItem("generalplanner.v1")||"null");if(s&&s.r){R=s.r;POINTS=s.points||55}}catch(e){}
 if(!Object.keys(R).length)R={...MY};
 N.forEach(n=>{if(R[n.id]==null)R[n.id]=0;R[n.id]=Math.min(R[n.id],maxOf(n.id))});
@@ -383,7 +383,7 @@ document.addEventListener("click",e=>{
 $("#modeAdd").onclick=()=>{mode="add";$("#modeAdd").setAttribute("aria-pressed","true");$("#modeRm").setAttribute("aria-pressed","false");$("#treepanel").classList.remove("rm")};
 $("#modeRm").onclick=()=>{mode="rm";$("#modeRm").setAttribute("aria-pressed","true");$("#modeAdd").setAttribute("aria-pressed","false");$("#treepanel").classList.add("rm")};
 $("#mineBtn").onclick=()=>{R={...MY};POINTS=Math.max(POINTS,spent(MY));render()};
-if(spent(MY)!==74)console.warn("my build points",spent(MY));
+if(spent(MY)!==82)console.warn("my build points",spent(MY));
 render();
 </script>
 <script>
@@ -487,8 +487,8 @@ render();
 </script>
 
 
-<footer class="siteFtr"><span>Void Idle Tools: fan-made planners for a Single Arrow + Apex Predator Bow. Numbers are estimates from a Level 74 character.</span><span><a href="/">Home</a> · <a href="/new-player">New Player Build</a> · <a href="/bow-planner">Planner</a></span></footer>
-<div class="sdrawer" id="sdrawer" role="dialog" aria-modal="true" aria-label="All pages"><div class="sheet"><a href="/">Home</a><h3>Start here</h3><a href="/new-player">New Player Build</a><h3>Bow tree</h3><a href="/bow-planner">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/bow-build">Bow Build Guide</a><h3>General tree</h3><a href="/general-planner" aria-current="page">General Planner</a><a href="/general-roadmap">General Roadmap</a><a href="/general-endgame">General Endgame</a><h3>Display</h3><a href="#" data-themebtn onclick="return false">Switch light or dark theme</a></div></div>
+<footer class="siteFtr"><span>Void Idle Tools: fan-made planners for a Single Arrow + Apex Predator Bow. Numbers are estimates from a Level 62 character.</span><span><a href="/">Home</a> · <a href="/new-player">New Player Build</a> · <a href="/bow-planner">Planner</a></span></footer>
+<div class="sdrawer" id="sdrawer" role="dialog" aria-modal="true" aria-label="All pages"><div class="sheet"><a href="/">Home</a><h3>Start here</h3><a href="/new-player">New Player Build</a><h3>Bow tree</h3><a href="/bow-planner">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/unbound-roadmap">Unbound Roadmap</a><a href="/unbound-endgame">Unbound Endgame</a><a href="/bow-build">Bow Build Guide</a><h3>General tree</h3><a href="/general-planner" aria-current="page">General Planner</a><a href="/general-roadmap">General Roadmap</a><a href="/general-endgame">General Endgame</a><a href="/unbound-general-planner">Unbound General Planner</a><a href="/unbound-general-roadmap">Unbound General Roadmap</a><a href="/unbound-general-endgame">Unbound General Endgame</a><h3>Display</h3><a href="#" data-themebtn onclick="return false">Switch light or dark theme</a></div></div>
 <nav class="bnav" aria-label="Quick links"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a><a href="/new-player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><span>Start</span></a><a href="/bow-planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg><span>Planner</span></a><a href="/bow-build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg><span>Guide</span></a><button type="button" data-menu aria-label="All pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button></nav>
 <script src="site.js" defer></script>
 </body>

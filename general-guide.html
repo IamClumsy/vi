@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Where every General tree node is, and where the next points go."></head><body>
+<title>General Tree Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, a scrollable tree map, then step-by-step directions for the next points. */
+:root{
+  --bg:#eef2f6; --panel:#ffffff; --fg:#14202b; --muted:#566574; --line:#cfd8e1;
+  --tree:#1f9d8c; --tree-ink:#ffffff; --off:#e3e9ef; --off-line:#9fb0bf;
+  --next:#d83b55; --later:#b8741a;
+  --f-head:'Chakra Petch',system-ui,sans-serif; --f-body:'IBM Plex Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d141c; --panel:#141d27; --fg:#e6edf3; --muted:#9bacbb; --line:#26343f;
+  --tree:#35c4ae; --tree-ink:#06201b; --off:#16222c; --off-line:#3c5362;
+  --next:#ff6b83; --later:#e0a04a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d141c; --panel:#141d27; --fg:#e6edf3; --muted:#9bacbb; --line:#26343f;
+  --tree:#35c4ae; --tree-ink:#06201b; --off:#16222c; --off-line:#3c5362;
+  --next:#ff6b83; --later:#e0a04a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:1.9rem}
+h2{font-size:1.2rem}
+.eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+.lede{color:var(--muted);max-width:65ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.type{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tree);color:var(--tree-ink);display:grid;place-items:center;font:700 .85rem var(--f-head)}
+.type b{display:block;font-size:.9rem}
+.type span{font-size:.8rem;color:var(--muted)}
+.map{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.map svg{display:block;min-width:800px;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-sizing:border-box}
+.steps{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:78px 1fr;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.pt{font:700 1rem var(--f-head);color:var(--next);white-space:nowrap}
+.step h3{font-size:1rem;margin-bottom:2px}
+.step p{font-size:.9rem;color:var(--muted)}
+.step p b{color:var(--fg);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0}
+.tw{overflow-x:auto}
+.note{font-size:.85rem;color:var(--muted)}
+@media (max-width:480px){.step{grid-template-columns:1fr;gap:4px}}
+</style>
+
+<div class="wrap">
+ <header>
+  <div class="eyebrow">Void Idle · Path of Force</div>
+  <h1>General Tree Map</h1>
+  <p class="lede">How to find every node in your General tree, and exactly where your next points go. Your tree has 82 points spent.</p>
+ </header>
+
+ <section class="panel">
+  <h2>How the tree is laid out</h2>
+  <p>Everything grows down from <b>Path of Force</b>. Five straight lines run down from it. Number them <b>Column 1 to Column 5, left to right</b>. You can tell them apart by their first node: Column 1 starts with Power, Column 2 with Edge, Column 3 with Haste Focus, Column 4 with Power Focus and Column 5 with Aim.</p>
+  <p>Some nodes have a <b>branch</b>: a second line that leaves a column partway down and runs off on its own. Branches are the long strings of Malice, Edge, Haste and Power at the bottom of the tree. Each node has one of five icons.</p>
+  <div class="types">
+   <div class="type"><div class="dot">E</div><div><b>Edge</b><span>Dagger icon. +0.25% crit chance per rank.</span></div></div>
+   <div class="type"><div class="dot">M</div><div><b>Malice</b><span>Starburst icon. +1.5% crit damage per rank.</span></div></div>
+   <div class="type"><div class="dot">P</div><div><b>Power</b><span>Flame icon. +0.25% damage per rank.</span></div></div>
+   <div class="type"><div class="dot">H</div><div><b>Haste</b><span>Lightning bolt icon. +0.25% attack speed per rank.</span></div></div>
+   <div class="type"><div class="dot">A</div><div><b>Aim</b><span>Target icon. No damage, only a stepping stone.</span></div></div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Your tree, drawn out</h2>
+  <p class="note">Filled circles are nodes you own, with their rank inside. Dark circles are not bought yet. Red rings are your next six points, with the point number beside or below. Amber dashed rings are planned after that. Scroll sideways on a phone.</p>
+  <div class="map"><svg id="svg" viewBox="0 0 860 760" role="img" aria-label="Map of the General tree with your next points marked"></svg></div>
+  <div class="key">
+   <span><i style="background:var(--tree)"></i>Owned (rank inside)</span>
+   <span><i style="background:var(--off);border:2px solid var(--off-line)"></i>Not bought</span>
+   <span><i style="border:3px solid var(--next)"></i>Next six points (83 to 88)</span>
+   <span><i style="border:2px dashed var(--later)"></i>Planned after that (89 to 100)</span>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Your next six points</h2>
+  <ol class="steps">
+   <li class="step"><div class="pt">83 to 84</div><div><h3>Edge at the end of the Column 2 branch</h3><p>Follow <b>Column 2</b> (the one that starts with Edge) down to its fourth node, a Power. A branch leaves from that Power and starts with an Aim. Follow it down through Aim, Edge, Malice, Malice Path, Malice, Malice. At the bottom two nodes sit side by side: an <b>Edge</b> (dark, not bought) and a Power (already rank 2). Put both points in the Edge. +0.25% crit each.</p></div></li>
+   <li class="step"><div class="pt">85 to 86</div><div><h3>Edge at the end of the Edge Path</h3><p>On that same branch, the third node is a Malice. A second line leaves it to the right, starting with <b>Edge Path</b>, then Edge, then one more <b>Edge</b> that is still dark. Two points in that last Edge. +0.25% crit each.</p></div></li>
+   <li class="step"><div class="pt">87 to 88</div><div><h3>Edge beside the Power Path</h3><p>Go to the far right. <b>Column 5</b> runs out into a short branch, which splits into the Haste Path and the Power Path. Follow the <b>Power Path</b> (three Powers in a row). At its bottom are two side nodes, an <b>Edge</b> and a Haste. Two points in the Edge. +0.25% crit each.</p></div></li>
+  </ol>
+  <p class="note">These three are all Edge nodes because crit chance is the cheapest damage left in the tree. Each one is worth about the same, so the order inside the three does not matter much.</p>
+ </section>
+
+ <section class="panel">
+  <h2>After that, up to point 100</h2>
+  <div class="tw"><table>
+   <tr><th>Points</th><th>Where</th></tr>
+   <tr><td>89</td><td>Column 5, second node (Edge). It shows rank 1. Take it to 2.</td></tr>
+   <tr><td>90 to 92</td><td>The Aim Path branch off Column 1: Aim Path, then two Aims. These do no damage, they open the Malice and Power nodes after them.</td></tr>
+   <tr><td>93 to 94</td><td>Malice at the end of that Aim Path branch, two ranks.</td></tr>
+   <tr><td>95 to 96</td><td>Power at the end of that same branch, two ranks.</td></tr>
+   <tr><td>97</td><td>Column 2, fifth node (Haste), the dark one under your Power.</td></tr>
+   <tr><td>98 to 99</td><td>Column 2, sixth node (Power), the last dark node at the bottom of Column 2.</td></tr>
+   <tr><td>100</td><td>Column 1, fifth node (Haste). It shows rank 1. Take it to 2.</td></tr>
+  </table></div>
+  <p class="note">The order can change when your stats do. The General Roadmap page keeps the live version and shows the gain from each step.</p>
+ </section>
+</div>
+
+<script>
+(function(){
+var P=function(a,b){return {x:a,y:b}};
+var X={c1:130,c2:250,c3:370,c4:490,c5:610}, Y0=70, DY=58;
+var ry=function(r){return Y0+r*DY};
+// node: id, type letter, label, rank, x, row
+var N=[], idx={};
+function add(id,t,lab,rank,x,row,parent){var n={id:id,t:t,lab:lab,rank:rank,x:x,row:row,parent:parent};N.push(n);idx[id]=n}
+function lane(prefix,x,row0,list,parent){var prev=parent;list.forEach(function(e,i){var id=prefix+'_'+i;add(id,e[0],e[2]||nm(e[0]),e[1],x,row0+i,prev);prev=id})}
+function nm(t){return {E:'Edge',M:'Malice',H:'Haste',P:'Power',A:'Aim'}[t]||t}
+add('pof','*','Path of Force',1,370,-0.8,null);
+lane('c1',X.c1,0,[['P',2],['A',2],['E',2],['M',2],['H',2],['P',2],['A',2],['E',2,'Edge Path'],['E',2],['E',2]],'pof');
+add('c1_L0','H','Haste',0,108,10,'c1_9');add('c1_L1','A','Aim',0,152,10,'c1_9');
+lane('c1m',50,4,[['E',2],['M',2]],'c1_3');
+lane('c1a',50,7,[['A',0,'Aim Path'],['A',0],['A',0]],'c1_6');
+add('c1a_L0','M','Malice',0,28,10,'c1a_2');add('c1a_L1','P','Power',0,72,10,'c1a_2');
+lane('c2',X.c2,0,[['E',2],['M',2],['H',2],['P',2],['H',0],['P',0]],'pof');
+lane('c2b',325,4,[['A',1],['E',2],['M',2],['M',2,'Malice Path'],['M',2],['M',2]],'c2_3');
+add('c2b_L0','E','Edge',0,303,10,'c2b_5');add('c2b_L1','P','Power',2,347,10,'c2b_5');
+lane('c2c',425,7,[['E',2,'Edge Path'],['E',2],['E',0]],'c2b_2');
+add('c2c_L0','H','Haste',0,403,10,'c2c_2');add('c2c_L1','A','Aim',0,447,10,'c2c_2');
+lane('c3',X.c3,0,[['H',1,'Haste Focus'],['A',1],['M',2],['P',2]],'pof');
+lane('c4',X.c4,0,[['P',1,'Power Focus'],['E',2],['H',0],['A',0]],'pof');
+lane('c5',X.c5,0,[['A',1],['E',1],['M',2],['H',1],['P',2],['A',1]],'pof');
+lane('c5b',670,4,[['M',2],['H',0]],'c5_3');
+lane('c5c',X.c5,6,[['E',2]],'c5_5');
+lane('c5d',670,7,[['H',1,'Haste Path'],['H',1],['H',1]],'c5c_0');
+add('c5d_L0','A','Aim',0,648,10,'c5d_2');add('c5d_L1','M','Malice',2,692,10,'c5d_2');
+lane('c5e',780,7,[['P',2,'Power Path'],['P',2],['P',2]],'c5c_0');
+add('c5e_L0','E','Edge',0,758,10,'c5e_2');add('c5e_L1','H','Haste',0,802,10,'c5e_2');
+// planned points
+var next={c2b_L0:'83–84',c2c_2:'85–86',c5e_L0:'87–88'};
+var later={c5_1:'89',c1a_0:'90',c1a_1:'91',c1a_2:'92',c1a_L0:'93–94',c1a_L1:'95–96',c2_4:'97',c2_5:'98–99',c1_4:'100'};
+var NS='http://www.w3.org/2000/svg',s=document.getElementById('svg'),h='';
+function pos(n){return {x:n.x,y:n.row<0?22:ry(n.row)}}
+N.forEach(function(n){if(!n.parent)return;var a=pos(idx[n.parent]),b=pos(n),own=n.rank>0;
+ h+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+(own?'var(--tree)':'var(--off-line)')+'" stroke-width="'+(own?3:2)+'"/>'});
+N.forEach(function(n){var p=pos(n),own=n.rank>0,r=15;
+ if(n.id==='pof'){h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="17" fill="var(--tree)"/><text x="'+(p.x+24)+'" y="'+(p.y+4)+'" font-size="11" fill="var(--muted)" font-family="IBM Plex Sans,sans-serif">Path of Force</text>';return}
+ var nx=next[n.id],lt=later[n.id];
+ if(nx)h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="22" fill="none" stroke="var(--next)" stroke-width="3.5"/>';
+ else if(lt)h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="21" fill="none" stroke="var(--later)" stroke-width="2" stroke-dasharray="4 3"/>';
+ h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="'+(own?'var(--tree)':'var(--off)')+'" stroke="'+(own?'var(--tree)':'var(--off-line)')+'" stroke-width="2"/>';
+ h+='<text x="'+p.x+'" y="'+(p.y+4.5)+'" text-anchor="middle" font-size="13" font-weight="700" font-family="Chakra Petch,sans-serif" fill="'+(own?'var(--tree-ink)':'var(--muted)')+'">'+(own?n.rank:n.t)+'</text>';
+ h+='<text x="'+p.x+'" y="'+(p.y+31)+'" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="IBM Plex Sans,sans-serif">'+n.lab+'</text>';
+ var bt=nx||lt;
+ if(bt){var below=n.row>=10,col=nx?'var(--next)':'var(--later)',fs=nx?12:10.5;
+  if(below)h+='<text x="'+p.x+'" y="'+(p.y+44)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="'+col+'" font-family="Chakra Petch,sans-serif">'+bt+'</text>';
+  else h+='<text x="'+(p.x+27)+'" y="'+(p.y+4)+'" text-anchor="start" font-size="'+fs+'" font-weight="700" fill="'+col+'" font-family="Chakra Petch,sans-serif">'+bt+'</text>'}
+});
+// column headings
+[['c1','Column 1'],['c2','Column 2'],['c3','Column 3'],['c4','Column 4'],['c5','Column 5']].forEach(function(c){
+ h+='<text x="'+X[c[0]]+'" y="'+(Y0-30)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)" font-family="Chakra Petch,sans-serif">'+c[1]+'</text>'});
+var hy=ry(10)+66;
+[[50,'Aim Path branch'],[325,'Column 2 branch'],[425,'Edge Path branch'],[670,'Haste Path'],[780,'Power Path']].forEach(function(c){
+ h+='<text x="'+c[0]+'" y="'+hy+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--fg)" font-family="Chakra Petch,sans-serif">'+c[1]+'</text>'});
+s.innerHTML=h;
+})();
+</script>
+
+</body></html>

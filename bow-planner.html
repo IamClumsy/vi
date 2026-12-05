@@ -165,7 +165,7 @@ details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{m
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="siteHdr"><div class="in"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3c8 2 12 8 12 18M6 3c0 8 4 14 12 18M4 12h14m-3-3 3 3-3 3"/></svg> Void Idle Tools</a><nav aria-label="Site"><a href="/new-player">Start</a><a href="/bow-planner" aria-current="page">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/bow-build">Bow Guide</a><a href="/general-planner">Gen Planner</a><a href="/general-roadmap">Gen Roadmap</a><a href="/general-endgame">Gen Endgame</a></nav><div class="tools"><button type="button" class="sbtn" data-themebtn aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="lbl">Light</span></button></div></div></header>
+<header class="siteHdr"><div class="in"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3c8 2 12 8 12 18M6 3c0 8 4 14 12 18M4 12h14m-3-3 3 3-3 3"/></svg> Void Idle Tools</a><nav aria-label="Site"><a href="/new-player">Start</a><a href="/bow-planner" aria-current="page">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/unbound-roadmap">Unbound Roadmap</a><a href="/unbound-endgame">Unbound Endgame</a><a href="/bow-build">Bow Guide</a><a href="/general-planner">Gen Planner</a><a href="/general-roadmap">Gen Roadmap</a><a href="/general-endgame">Gen Endgame</a><a href="/unbound-general-planner">Unbound Gen Planner</a><a href="/unbound-general-roadmap">Unbound Gen Roadmap</a><a href="/unbound-general-endgame">Unbound Gen Endgame</a></nav><div class="tools"><button type="button" class="sbtn" data-themebtn aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span class="lbl">Light</span></button></div></div></header>
 
 
 <div class="wrap">
@@ -186,7 +186,7 @@ details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{m
     <div class="statbody">
       <div>
         <div class="eyebrow" style="margin-bottom:8px">Character sheet, no aura</div>
-        <p class="note" style="margin:0 0 8px">Loaded from your Lv 57 sheet (Pierce taken, General Aim and Malice rank 1, Immortal Talisman equipped; party Haste aura assumed on). The in-game sheet already includes your Bow tree. For fields marked "minus tree", subtract what the tree adds (Apex: +10% crit, +17% damage; Killing Shot and Marked Prey ranks) so it isn't counted twice.</p>
+        <p class="note" style="margin:0 0 8px">Loaded from your Lv 83 sheet with the Unbound build, Frostheart and Tide-Bound rings on (Apex Predator taken, Single Arrow off, Marksman's Strength and Marked Prey refunded). The in-game sheet already includes your Bow tree. For fields marked "minus tree", subtract what the tree adds (Apex: +10% crit, +17% damage; Keen Eye, Killing Shot and Marked Prey ranks) so it isn't counted twice.</p>
         <div class="fields" id="f-char"></div>
       </div>
       <div>
@@ -200,7 +200,7 @@ details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{m
     <section>
       <div class="treehead">
         <div class="legend"><span class="l-sel">Taken</span><span class="l-mine">In my build, not selected</span><span class="l-av">Can take</span><span class="l-lock">Locked (click to take path)</span><span class="l-gain">Green % = DPS gain per point</span></div>
-        <div class="row"><button class="btn" id="resetBtn">Reset tree</button> <button class="btn" id="mineBtn">Load my build</button></div>
+        <div class="row"><button class="btn" id="resetBtn">Reset tree</button> <button class="btn" id="mineBtn">Unbound loadout</button> <button class="btn" id="saBtn">Single Arrow loadout</button></div>
       </div>
       <div class="root" id="rootRow"></div>
       <div class="cols" id="cols"></div>
@@ -215,6 +215,7 @@ details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{m
           <li>Venom stacks are tracked properly: only procs refresh the 6 s timer, so they rarely sit at 5. Each auto costs 1 mana while the imbue is on.</li>
           <li>Buffs and debuffs only count while they are active: Evasion's attack speed, Killer Instinct's crit, vulnerable, armor shred and damage-over-time effects.</li>
           <li>The Hunter's Mark passive builds +3% per landed auto, up to 10 stacks. In AoE mode, stacks and debuffs reset each time a pack dies.</li>
+          <li>Unbound: Arrow Shower, Parasitic, Piercing Shot and Hunter's Mark recast about every 1.2 s (measured from your log), hit for half and cost double mana. Rapid Fire and Evasion keep their real cooldowns. Tide-Bound refunds 20% of max mana every 8th cast; Frostheart multiplies ability damage by 1.5 and its HP cost is not modeled.</li>
           <li>Not counted: dodge, healing, slows, and Marksman's Strength unless you enter how much Attack 1 STR gives. Cast times are treated as instant.</li>
           <li>Tooltip wording is the only source for these rules. Where a tooltip is vague, the most literal reading is used, so check any big swing in-game.</li>
         </ul>
@@ -227,6 +228,7 @@ details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{m
         <div class="dps"><span class="big num" id="dpsBig">—</span><span class="unit">DPS</span><span class="delta" id="dpsDelta"></span></div>
         <dl class="kv">
           <dt>Points spent</dt><dd id="kvPts"></dd>
+          <dt>Log-scaled estimate</dt><dd id="kvLog"></dd>
           <dt>Effective attack interval</dt><dd id="kvInt"></dd>
           <dt>Crit · crit damage</dt><dd id="kvCrit"></dd>
           <dt>Hit chance</dt><dd id="kvHit"></dd>
@@ -243,6 +245,19 @@ details.how ul{padding-left:18px;margin:8px 0 0;max-width:80ch} details.how li{m
         <div class="actions">
           <button class="btn" id="pinBtn">Set as baseline</button>
         </div>
+      </div>
+
+      <div class="card" id="cmpCard">
+        <div class="eyebrow">Setups on this sheet</div>
+        <div class="legendrows" id="cmpRows" style="grid-template-columns:1fr auto auto"><span class="note">Working…</span></div>
+        <p class="note" style="margin-top:8px">Rows 1 and 2 are your two saved loadouts, each with the sheet it was recorded on (Lv 83 and Lv 82). Rows 3 and 4 hold the sheet fixed to show what the tree and the ring effects add. Your logs ran about 22% above the planner on the Single Arrow loadout and about 3% below it on Unbound.</p>
+      </div>
+
+      <div class="card" id="parkCard">
+        <div class="eyebrow">Park points while you save</div>
+        <p class="note" style="margin:0 0 8px">Refunds are free, so spend the points you are holding on the best 1-point nodes now, then refund them when you reach the 5 a tier IV node needs.</p>
+        <div class="actions" style="align-items:center;gap:8px"><label class="note" for="parkN">Free points</label><input id="parkN" type="number" min="0" max="6" value="1" style="width:4.5em"><button class="btn" id="parkBtn">Plan parking</button></div>
+        <div class="legendrows" id="parkOut" style="grid-template-columns:auto 1fr auto auto;margin-top:8px"></div>
       </div>
 
       <div class="card">
@@ -303,7 +318,7 @@ const RAW=[
 ["martyr","Martyr","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — you take +25% damage, but you deal +25% more."],
 ["precision","Precision","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — you can never crit, but every hit lands for full crit-tier damage."],
 ["single_arrow","Single Arrow","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — no more multishot: every auto is one arrow that always pierces armor and hits 40% harder."],
-["unbound","Unbound","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — damage abilities lose their cooldowns (1s floor), but every ability hits for half and costs 2× mana. Support abilities keep their cooldowns."],
+["unbound","Unbound","capstone",8,1,"arrow_shower_3",null,"bow_keystone","Inversion capstone — your DAMAGE abilities lose their cooldowns (1s floor), but every ability hits for half and costs 2× mana. Support abilities keep their real cooldowns, and so does Rapid Fire. Healing and mana restoration from your abilities are disabled while Unbound."],
 ["keen_eye","Keen Eye","passive",1,4,"venom_tip",null,null,"A permanent boost to your hit chance.",["+2% hit chance","+3% hit chance","+5% hit chance","+7% hit chance"]],
 ["eagle_eye","Eagle Eye","passive",1,1,"keen_eye",null,null,"+2% hit chance."],
 ["marked_prey_1","Marked Prey I","passive",1,1,"keen_eye",null,null,"+0.7% damage."],
@@ -362,7 +377,7 @@ const MODEL={
   martyr:"+25% damage, multiplied with your sheet Damage%. The extra damage taken is ignored.",
   precision:"Every hit uses your full crit damage multiplier. Crit chance becomes worthless.",
   single_arrow:"Autos ignore all armor and deal ×1.4. Turns off Master Archer's extra arrows.",
-  unbound:"Arrow Shower, Parasitic, Piercing and Rapid Fire go to a 1 s cooldown, hit for half and cost 2× mana. Hunter's Mark and Evasion keep their cooldowns but still hit for half and cost double.",
+  unbound:"Arrow Shower, Parasitic, Piercing and Hunter's Mark drop to a short cooldown (about 1.2 s in your log), hit for half and cost 2× mana. Rapid Fire and Evasion keep their real cooldowns but still hit for half and cost double.",
   apex_predator:"+17% damage and +10% crit chance.",master_archer:"Every 5th auto (Rapid Fire shots included) deals double. Disabled by Single Arrow.",
   hunters_mark:"+3% auto damage per landed auto, up to 10 stacks. In AoE mode stacks reset when each pack dies.",
   evasion_1:"Cast on cooldown. Attack speed counts only while it lasts.",
@@ -376,27 +391,31 @@ const byId=Object.fromEntries(N.map(n=>[n.id,n]));
 
 // ---------- Settings ----------
 const CHAR=[
- ["atk","Attack","",1923.65],["interval","Attack interval","s",1.0411],["hit","Hit chance (minus Bow tree)","%",93.00],["crit","Crit chance (minus tree)","%",66.7],
- ["critDmg","Crit damage (minus tree)","%",438.95],["execute","Execute damage","%",98.8],["ability","Ability damage","%",37.0],["damage","Damage (minus tree)","%",44.6],
- ["boss","Boss damage","%",35.4],["cdr","Cooldown reduction","%",16.35],["regen","Mana regen","/10s",117.7],["maxMana","Max mana","",3739]
+ ["atk","Attack","",4718],["interval","Attack interval","s",1.00656],["hit","Hit chance (minus Bow tree)","%",93.00],["crit","Crit chance (minus tree)","%",68.5],
+ ["critDmg","Crit damage (minus tree)","%",486.29],["execute","Execute damage","%",106.9],["ability","Ability damage","%",34.3],["damage","Damage (minus tree)","%",47.9],
+ ["boss","Boss damage","%",10],["cdr","Cooldown reduction","%",8.53],["regen","Mana regen","/10s",83.8],["maxMana","Max mana","",6343]
 ];
 const FIGHT=[
- ["points","Mastery points","pts",74],["mastery","Mastery level","",74],["slots","Ability slots","",4],["fight","Fight length","s",180],
+ ["points","Mastery points","pts",82],["mastery","Mastery level","",77],["slots","Ability slots","",4],["fight","Fight length","s",180],["ubFloor","Unbound: seconds between casts of each ability (from your log)","s",1.2],
  ["armor","Enemy damage absorbed","%",40],["execFrac","Time below 40% HP","%",10],["poisonLoss","Poison lost to kills","%",45],["ringCrit","Eagle Eye Ring crit vs full-HP (ring not worn)","%",0],["atkBuff","Yin-Yang Ring: Attack buff, time-weighted","%",20],["ringUp","Ring crit uptime","%",100],["gripReset","Grip stacks lost to other resets","%/auto",0],["gripEff","Grip: share of tooltip that reaches Attack","%",66],["bzkShare","Berserk: share of damage it boosts (autos, abilities, imbue, poison)","%",100],["bzkRate","Berserk: extra charge rate from scrolls","%",0],["enemies","Enemies in pack","AoE",3],["packLife","Pack lifetime","s · AoE",15],
- ["atkPerStr","Attack per STR","",1.67],["partyVuln","Vulnerable from party","%",16]
+ ["atkPerStr","Attack per STR","",1.67],["partyVuln","Vulnerable from party","%",16],["volley","Bow effect: chance of a 2nd arrow (50% damage) per auto","%",20],["armorPen","Armor pen from runes (applies to autos only, per logs)","%",14],["auraDps","Party attack auras, as DPS bonus (about 2 to 4.5% for three)","%",3]
 ];
-const CHECKS=[["targetBoss","Target is a boss",false],["venomOn","Venom imbue on",true],["party","Party play: skip defensive nodes",true],["vulnMax","Vulnerable: only strongest applies",true],["poison","Serpent's Bite Ring poison",true],["grip","Strategist's Grip stacks",true]];
+const CHECKS=[["targetBoss","Boss damage applies (your usual packs)",true],["venomOn","Venom imbue on",true],["party","Party play: skip defensive nodes",true],["vulnMax","Vulnerable: only strongest applies",true],["poison","Serpent's Bite Ring poison",true],["grip","Strategist's Grip stacks",true],["tide","Tide-Bound Ring: every 8th cast restores 20% max mana",true],["frost","Frostheart Ring: +50% ability damage (each cast costs 5% of current HP)",true]];
 const DEFENSIVE=new Set(["evasion_1","evasion_2","evasion_3","evasion_4","ev_dodge","ev_lasting","ev_mend","rf_phantom","pa_leech"]);
-const DEFAULT_SEL={venom_tip:1,keen_eye:1,steady_aim:1,marked_prey_1:1,marked_prey_2:1,marked_prey_3:1,marked_prey_4:1,hunters_mark:1,parasitic_1:1,parasitic_2:1,parasitic_3:1,pa_pierce:1,rapid_draw:4,wind_reader:1,rapid_fire_1:1,rapid_fire_2:1,rapid_fire_3:1,rapid_fire_4:1,rf_aimed:1,arrow_shower_1:1,arrow_shower_2:1,arrow_shower_3:1,single_arrow:1,apex_predator:1,marksmans_str_1:1,marksmans_str_2:1,marksmans_str_3:1,marksmans_str_4:1,eagle_sight:1,piercing_shot_1:1};
+const OLD_BUILD={venom_tip:1,keen_eye:1,steady_aim:1,marked_prey_1:1,marked_prey_2:1,marked_prey_3:1,marked_prey_4:1,hunters_mark:1,parasitic_1:1,parasitic_2:1,parasitic_3:1,pa_pierce:1,rapid_draw:4,wind_reader:1,rapid_fire_1:1,rapid_fire_2:1,rapid_fire_3:1,arrow_shower_1:1,arrow_shower_2:1,arrow_shower_3:1,arrow_shower_4:1,rapid_fire_4:1,single_arrow:1,apex_predator:1,marksmans_str_1:1,marksmans_str_2:1,marksmans_str_3:1,marksmans_str_4:1,eagle_sight:1,piercing_shot_1:1,rf_overdraw:1,as_downpour:1};
+const DEFAULT_SEL={venom_tip:1,keen_eye:1,rapid_draw:3,as_downpour:1,parasitic_1:1,parasitic_2:1,parasitic_3:1,hunters_mark_1:1,hunters_mark_2:1,hunters_mark_3:1,hm_quarry:1,wind_reader:1,ps_sniper:1,rapid_fire_1:1,rapid_fire_2:1,rapid_fire_3:1,arrow_shower_1:1,arrow_shower_2:1,arrow_shower_3:1,arrow_shower_4:1,pa_pierce:1,piercing_shot_1:1,piercing_shot_2:1,piercing_shot_3:1,piercing_shot_4:1,unbound:1,apex_predator:1};
 const MY_BUILD={...DEFAULT_SEL};
-let S={mode:"single",off:{}};
+let S={mode:"aoe",off:{}};
 for(const f of [...CHAR,...FIGHT])S[f[0]]=f[3];
 for(const c of CHECKS)S[c[0]]=c[2];
 let sel={...DEFAULT_SEL};
 let baseline=null;
+const SHEET_U={atk:4718,interval:1.00656,crit:68.5,critDmg:486.29,execute:106.9,ability:34.3,damage:47.9,boss:10,cdr:8.53,regen:83.8,maxMana:6343,points:82,tide:true,frost:true,volley:20,armorPen:14,auraDps:3};
+const SHEET_REF={atk:3527,interval:0.9984,crit:66.5,critDmg:469.59,execute:78.3,ability:34.3,damage:46.5,boss:23.9,cdr:8.53,regen:83.1,maxMana:6301,points:82,tide:true,frost:true,volley:0,armorPen:0,auraDps:3};
+const SHEET_SA={atk:3521.65,interval:1.0066,crit:73.8,critDmg:500.09,execute:72.5,ability:38.6,damage:49.3,boss:36.0,cdr:14.18,regen:6.2,maxMana:5989,points:80,tide:false,frost:false,volley:0,armorPen:0,auraDps:0};
 const NEWDEF={vulnMax:true};for(const k of ["atk","interval","hit","crit","critDmg","damage","regen","maxMana","points","mastery","execute","ability","boss","cdr","execFrac","poisonLoss","partyVuln","ringCrit","atkBuff","ringUp","gripReset","gripEff","bzkShare"])NEWDEF[k]=S[k];
-try{const saved=JSON.parse(localStorage.getItem("bowplanner.v16")||"null");if(saved){Object.assign(S,saved.S||{});if((saved.cv||0)<47&&saved.S){Object.assign(S,{atk:1923.65,interval:1.0411,crit:66.7,critDmg:438.95,execute:98.8,damage:44.6,boss:35.4,cdr:16.35,regen:117.7,armor:40,maxMana:3739,points:74,mastery:74});if(saved.sel){saved.sel.eagle_sight=1;saved.sel.piercing_shot_1=1}}if((saved.cv||0)<37){NEWDEF.fight=180;if(saved.sel)saved.sel.rapid_fire_4=1;if(saved.sel){saved.sel.marksmans_str_1=1;saved.sel.marksmans_str_2=1;saved.sel.marksmans_str_3=1;saved.sel.marksmans_str_4=1}if(saved.sel)saved.sel.rapid_draw=Math.max(4,saved.sel.rapid_draw||0);if(saved.sel)saved.sel.wind_reader=1;Object.assign(S,NEWDEF);if(saved.sel&&!saved.sel.pa_pierce)saved.sel.pa_pierce=1}if(S.mastery===70)S.mastery=54;if(saved.sel)sel=saved.sel;baseline=saved.baseline??null}}catch(e){}
-function save(){try{localStorage.setItem("bowplanner.v16",JSON.stringify({S,sel,baseline,cv:47}))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem("bowplanner.v16")||"null");if(saved){Object.assign(S,saved.S||{});if(saved.S&&(saved.cv||0)<84){Object.assign(S,{auraDps:3})}if(saved.S&&(saved.cv||0)<81){Object.assign(S,{critDmg:469.59})}if(saved.S&&(saved.cv||0)<80){Object.assign(S,{atk:3527,damage:46.5,maxMana:6301})}if(saved.S&&(saved.cv||0)<79){if(saved.sel){delete saved.sel.hunters_mark_4;delete saved.sel.parasitic_4;saved.sel.arrow_shower_4=1;saved.sel.piercing_shot_4=1}}if(saved.S&&(saved.cv||0)<78){if(saved.sel){delete saved.sel.arrow_shower_4;delete saved.sel.parasitic_4;saved.sel.hunters_mark_4=1;saved.sel.piercing_shot_4=1}}if(saved.S&&(saved.cv||0)<77){if(saved.sel){delete saved.sel.steady_aim;saved.sel.rapid_draw=3;saved.sel.as_downpour=1}}if(saved.S&&(saved.cv||0)<76){Object.assign(S,{interval:0.9984,crit:66.5,critDmg:469.59})}if(saved.S&&(saved.cv||0)<68){Object.assign(S,{atk:2758.65,regen:175.8,maxMana:4767})}if(saved.S&&(saved.cv||0)<67){Object.assign(S,{atk:2743.65,interval:1.0372,crit:75.2,critDmg:495.17,regen:174.4,maxMana:4726})}if(saved.S&&(saved.cv||0)<66){Object.assign(S,{atk:2732.65,critDmg:492.99,damage:47.1,regen:173.6,maxMana:4706})}if(saved.S&&(saved.cv||0)<65){Object.assign(S,{atk:2703.65,crit:74.5,regen:168.8,maxMana:4678})}if(saved.S&&(saved.cv||0)<64){Object.assign(S,{atk:2687.65,interval:1.0450,crit:74.3,critDmg:491.85,boss:36.0})}if(saved.S&&(saved.cv||0)<74){Object.assign(S,{atk:3521.65,interval:1.0066,crit:73.8,critDmg:500.09,damage:49.3,maxMana:5989})}if(saved.S&&(saved.cv||0)<73){Object.assign(S,{points:80});if(saved.sel)saved.sel.rapid_fire_4=1}if(saved.S&&(saved.cv||0)<72){Object.assign(S,{atk:3283.65,crit:79.3,maxMana:4942})}if(saved.S&&(saved.cv||0)<71){Object.assign(S,{atk:3283.65,damage:48.1})}if(saved.S&&(saved.cv||0)<70){Object.assign(S,{atk:3283.65,interval:1.017,crit:79.3,execute:72.5,ability:38.6,damage:48.1,boss:36.0,cdr:14.18,regen:6.2,maxMana:4942})}if(saved&&saved.sel&&(saved.cv||0)<69){delete saved.sel.rapid_fire_4;saved.sel.arrow_shower_4=1}if(saved&&saved.sel&&(saved.cv||0)<63){delete saved.sel.hunters_mark_1;delete saved.sel.rf_aimed;saved.sel.rf_overdraw=1;saved.sel.as_downpour=1}if(saved.S&&(saved.cv||0)<62){Object.assign(S,{atk:2648.65,interval:1.0476,crit:74.0,critDmg:490.21,ability:38.6,cdr:14.18,regen:163.5,maxMana:4639})}if(saved.S&&(saved.cv||0)<61){saved.S.mode="aoe";saved.S.targetBoss=true;saved.S.enemies=3;saved.S.packLife=15}if((saved.cv||0)<60&&saved.S){Object.assign(S,{atk:2598.65,interval:1.0581,crit:70.7,critDmg:474.79,execute:49.6,damage:46.6,boss:35.4,cdr:13.25,regen:158.5,armor:40,maxMana:4490,points:75,mastery:77});if(saved.sel){saved.sel.eagle_sight=1;saved.sel.piercing_shot_1=1}}if(saved&&saved.sel&&(saved.cv||0)<54)saved.sel.hunters_mark_1=1;if((saved.cv||0)<37){NEWDEF.fight=180;if(saved.sel)saved.sel.rapid_fire_4=1;if(saved.sel){saved.sel.marksmans_str_1=1;saved.sel.marksmans_str_2=1;saved.sel.marksmans_str_3=1;saved.sel.marksmans_str_4=1}if(saved.sel)saved.sel.rapid_draw=Math.max(4,saved.sel.rapid_draw||0);if(saved.sel)saved.sel.wind_reader=1;Object.assign(S,NEWDEF);if(saved.sel&&!saved.sel.pa_pierce)saved.sel.pa_pierce=1}if(S.mastery===70)S.mastery=54;if(saved.S&&(saved.cv||0)<75){Object.assign(S,{atk:3527,interval:0.9984,crit:66.5,critDmg:469.59,execute:78.3,ability:34.3,damage:46.5,boss:23.9,cdr:8.53,regen:83.1,maxMana:6301,points:82,tide:true,frost:true,ubFloor:1.2});saved.sel={...DEFAULT_SEL}}if(saved.S&&(saved.cv||0)<82){Object.assign(S,{atk:4718,interval:1.00656,crit:68.5,critDmg:486.29,execute:106.9,ability:34.3,damage:47.9,boss:10,cdr:8.53,regen:83.8,maxMana:6343,volley:20})}if(saved.S&&(saved.cv||0)<83){Object.assign(S,{armorPen:14})}if(saved.sel)sel=saved.sel;baseline=saved.baseline??null}}catch(e){}
+function save(){try{localStorage.setItem("bowplanner.v16",JSON.stringify({S,sel,baseline,cv:84}))}catch(e){}}
 
 // ---------- Tree rules ----------
 const has=(s,id)=>(s[id]||0)>0;
@@ -430,20 +449,21 @@ function params(s){
     ringC:(S.ringCrit||0)/100*(S.ringUp||0)/100,
     critDmg:Math.max(1,S.critDmg/100+[0,.067,.101,.134,.168][rk("rapid_draw")]),
     dmgM:1+S.damage/100+small+(h("apex_predator")?.17:0)+(h("martyr")?.25:0),
-    abilM:1+S.ability/100, boss:S.targetBoss?1+S.boss/100:1, exec:1+S.execute/100*S.execFrac/100,
+    volley:(S.volley||0)/100*.5, pen:Math.min(.9,(S.armorPen||0)/100), abilM:(1+S.ability/100)*(S.frost?1.5:1), boss:S.targetBoss?1+S.boss/100:1, exec:1+S.execute/100*S.execFrac/100,
     armor:Math.min(.95,S.armor/100), cdr:Math.min(.9,S.cdr/100), regen:S.regen/10, maxMana:S.maxMana,
     precision:h("precision"), single:h("single_arrow"), ma:h("master_archer"), unbound:h("unbound"),
     trueAim:h("true_aim"), eagleSight:h("eagle_sight"), hmPassive:h("hunters_mark"), venom:h("venom_tip")&&S.venomOn, ki:h("ev_lasting"),
     abilities:[]
   };
-  const U=P.unbound, half=U?.5:1, mm=m=>m*(U?2:1), cdDmg=b=>U?1:b*(1-P.cdr), cdSup=b=>b*(1-P.cdr);
+  const U=P.unbound, half=U?.5:1, mm=m=>m*(U?2:1), FL=Math.max(.05,S.ubFloor||1.2), cdDmg=b=>U?FL:b*(1-P.cdr), cdSup=b=>b*(1-P.cdr);
+  P.tide=!!S.tide; P.frost=!!S.frost;
   let r;
-  if(r=tier("hunters_mark"))P.abilities.push({key:"HM",name:"Hunter's Mark",pct:[.89,1.01,1.14,1.27][r-1]*half,cd:cdSup(30),mana:mm([53,60,75,83][r-1]),vuln:[.13,.16,.19,.22][r-1]*(h("hm_quarry")?1.25:1),shred:[.10,.13,.16,.20][r-1]*(h("hm_exposed")?1.2:1),dur:23*(h("hm_lingering")?1.05:1),exposed:h("hm_exposed")});
+  if(r=tier("hunters_mark"))P.abilities.push({key:"HM",name:"Hunter's Mark",pct:[.89,1.01,1.14,1.27][r-1]*half,cd:cdDmg(30),mana:mm([53,60,75,83][r-1]),vuln:[.13,.16,.19,.22][r-1]*(h("hm_quarry")?1.25:1),shred:[.10,.13,.16,.20][r-1]*(h("hm_exposed")?1.2:1),dur:23*(h("hm_lingering")?1.05:1),exposed:h("hm_exposed")});
   if(r=tier("evasion"))P.abilities.push({key:"EV",name:"Evasion",cd:cdSup(30),mana:mm([30,45,60,75][r-1]),speed:[.15,.20,.25,.30][r-1],dur:[6,7,8,10][r-1]});
   if(r=tier("arrow_shower"))P.abilities.push({key:"AS",name:"Arrow Shower",pct:[.57,.82,1.08,1.33][r-1]*half*(h("as_downpour")?1.2:1),cd:cdDmg([14,13,12,11][r-1]),mana:mm([30,45,60,75][r-1]),shred:[.04,.06,.07,.09][r-1]*(h("as_acid")?1.2:1),acid:h("as_acid")?.08:0,soak:h("as_soak")?.06:0});
   if(r=tier("parasitic"))P.abilities.push({key:"PA",name:"Parasitic Arrow",pct:[.95,1.27,1.62,2.03][r-1]*half*(h("pa_heavy")?1.18:1),cd:cdDmg(18*(h("pa_heavy")?1.1:1)*(h("pa_quick")?.7:1)),mana:mm([45,53,68,75][r-1]),vuln:[.07,.09,.11,.13][r-1]*(h("pa_festering")?1.2:1),dot:h("pa_hemotoxin")?.11:0,pierce:h("pa_pierce")});
   if(r=tier("piercing_shot"))P.abilities.push({key:"PS",name:"Piercing Shot",pct:[1.14,1.52,1.90,2.34][r-1]*half*(h("ps_sniper")?1.25:1),cd:cdDmg(22*(h("ps_sniper")?1.3:1)),mana:mm([53,68,83,90][r-1]),crip:h("ps_crippling"),dot:h("ps_serrated")?.11:0});
-  if(r=tier("rapid_fire"))P.abilities.push({key:"RF",name:"Rapid Fire",shots:[3,4,5,5][r-1]+(h("rf_salvo")?1:0),pct:[.57,.67,.76,.89][r-1]*half*(h("rf_overdraw")?1.18:1),cd:cdDmg(20),mana:mm([45,60,75,90][r-1]),aimed:h("rf_aimed")});
+  if(r=tier("rapid_fire"))P.abilities.push({key:"RF",name:"Rapid Fire",shots:[3,4,5,5][r-1]+(h("rf_salvo")?1:0),pct:[.57,.67,.76,.89][r-1]*half*(h("rf_overdraw")?1.18:1),cd:cdSup(20),mana:mm([45,60,75,90][r-1]),aimed:h("rf_aimed")});
   return P;
 }
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -459,17 +479,17 @@ function sim(P,abs,runs,dt,full){
   const dotOn=(X,t)=>{for(const k in X.d)if(X.d[k][1]>t)return true;return false};
   for(let run=0;run<runs;run++){
     const rng=mulberry(9173+run*7919);
-    let mana=P.maxMana,next=0,rfShots=0,rfUntil=-1,rf=null,evUntil=-1,evSpeed=0,count=0,respawn=life,gs=0,gsUntil=-1;
+    let castN=0,mana=P.maxMana,next=0,rfShots=0,rfUntil=-1,rf=null,evUntil=-1,evSpeed=0,count=0,respawn=life,gs=0,gsUntil=-1;
     const gm=t=>S.grip&&t<gsUntil?1+.05*(S.gripEff/100)*gs:1;
     const ready={};for(const a of abs)ready[a.key]=0;
     let T=newT(),K=newT();
-    const mitOf=(X,t,kind)=>{if(kind==="pierce")return 0;if(kind==="auto"&&P.single)return 0;let m=P.armor*(1-shredOf(X,t));if(kind==="auto"&&P.trueAim)m*=.85;return m};
+    const mitOf=(X,t,kind)=>{if(kind==="pierce")return 0;if(kind==="auto"&&P.single)return 0;let m=P.armor*(1-shredOf(X,t));if(kind==="auto")m*=(1-P.pen);if(kind==="auto"&&P.trueAim)m*=.85;return m};
     const cexp=t=>P.precision?P.critDmg:1+Math.min(1,P.crit+(P.ki&&t<evUntil?.15:0))*(P.critDmg-1);
     const cexpA=t=>P.precision?P.critDmg:1+Math.min(1,P.crit+P.ringC+(P.ki&&t<evUntil?.15:0))*(P.critDmg-1);
     const hitAb=(X,t,pct,pierce)=>gm(t)*P.atk*pct*common*P.abilM*(1+vulnOf(X,t))*(1-mitOf(X,t,pierce?"pierce":"ab"))*cexp(t);
     const curInt=t=>{let i=P.interval/(1+(t<evUntil?evSpeed:0));if(rfShots>0&&t<rfUntil)i/=2;return i};
     const cast=(a,t)=>{
-      mana-=a.mana;ready[a.key]=t+Math.max(.05,a.cd);A.casts[a.key]++;
+      mana-=a.mana;ready[a.key]=t+Math.max(.05,a.cd);A.casts[a.key]++;castN++;if(P.tide&&castN%8===0)mana=Math.min(P.maxMana,mana+.2*P.maxMana);
       if(a.key==="HM"){B.HM+=hitAb(T,t,a.pct,false);T.v.hm=[a.vuln,t+a.dur];T.s.hm=[a.shred,t+a.dur]}
       else if(a.key==="EV"){evUntil=t+a.dur;evSpeed=a.speed}
       else if(a.key==="AS"){B.AS+=hitAb(T,t,a.pct,false);if(NE>1)B.AS+=hitAb(K,t,a.pct,false)*(NE-1);
@@ -486,7 +506,7 @@ function sim(P,abs,runs,dt,full){
       if(isRF){base=P.atk*rf.pct*P.abilM;cm=rf.aimed?P.critDmg:cexpA(ta);rfShots--;bucket="rapid"}
       else{base=P.atk;cm=cexpA(ta);bucket="auto"}
       const mark=P.hmPassive?1+.03*T.m:1;
-      const d=gm(ta)*base*common*v*(1-mit)*cm*hp*mark*(P.single?1.4:1);
+      const d=gm(ta)*base*common*v*(1-mit)*cm*hp*mark*(P.single?1.4:1)*(1+P.volley);
       B[bucket]+=d;count++;
       if(P.ma&&!P.single&&count%5===0)B.multishot+=d;
       if(P.hmPassive)T.m=Math.min(10,T.m+hp);
@@ -511,6 +531,7 @@ function sim(P,abs,runs,dt,full){
     }
   }
   const tot=D*runs;for(const k in B)B[k]/=tot;
+  for(const k in B)B[k]*=1+(S.auraDps||0)/100;
   const dps=Object.values(B).reduce((a,b)=>a+b,0);
   return {dps,B,A:{vuln:A.vuln/tot,shred:A.shred/tot,vst:A.vst/tot,mark:A.mark/tot,starved:A.starved/tot,casts:A.casts}};
 }
@@ -615,6 +636,12 @@ function showDetail(id){
 let noteTimer;function note(msg){const el=$("optMsg");el.textContent=msg;clearTimeout(noteTimer);noteTimer=setTimeout(()=>{if(el.textContent===msg)el.textContent=""},5000)}
 
 const BARS=[["auto","Autos","var(--accent)"],["rapid","Rapid Fire shots","color-mix(in srgb,var(--accent) 60%,var(--panel))"],["multishot","Master Archer","color-mix(in srgb,var(--accent) 40%,var(--panel))"],["venom","Venom procs","var(--venom)"],["AS","Arrow Shower","var(--ability)"],["PA","Parasitic Arrow","color-mix(in srgb,var(--ability) 70%,var(--panel))"],["PS","Piercing Shot","color-mix(in srgb,var(--ability) 50%,var(--panel))"],["HM","Hunter's Mark","color-mix(in srgb,var(--ability) 35%,var(--panel))"],["dot","Damage over time","var(--gain)"],["pois","Serpent's Bite poison","color-mix(in srgb,var(--gain) 55%,var(--panel))"]];
+// Log-scaled estimate: anchors the planner to a real log (Lv 83 Unbound tree with Downpour, 24m51s: 377.1K DPS at 50.5K per auto hit, = 365.9K at 49.0K).
+const LOGREF_SEL={...DEFAULT_SEL,arrow_shower_4:1,parasitic_4:1};delete LOGREF_SEL.hunters_mark_4;delete LOGREF_SEL.piercing_shot_4;
+const LOGREF={dps:365900,note:"Anchored to your 25-min log with Downpour"};
+let _refP=null;
+function refPlanner(){if(_refP)return _refP;const o={};for(const k in SHEET_U)o[k]=S[k];Object.assign(S,SHEET_REF);try{_refP=evaluate({...LOGREF_SEL}).dps}finally{Object.assign(S,o)}return _refP}
+function logScaled(d){return LOGREF.dps*d/refPlanner()}
 let last=null;
 function renderResults(){
   const r=evaluate(sel);last=r;const P=r.P;
@@ -622,7 +649,7 @@ function renderResults(){
   $("dpsBig").textContent=fmt(r.dps);
   const d=$("dpsDelta");if(baseline&&baseline.mode===S.mode){const pct=(r.dps/baseline.dps-1)*100;d.textContent=`${pct>=0?"+":""}${pct.toFixed(1)}% vs baseline`;d.className="delta "+(pct>=.05?"up":pct<=-.05?"down":"")}else{d.textContent="";d.className="delta"}
   {const duty=45/(600/(1+(S.bzkRate||0)/100)),m=1+(S.bzkShare/100)*4*duty;$("kvBzk").textContent=`${fmt(r.dps*m)} (+${((m-1)*100).toFixed(0)}%)`}
-  const sp=spent(sel);$("kvPts").innerHTML=`<span class="${sp>S.points?"over":""}">${sp} / ${S.points}</span>`;
+  $("kvLog").textContent=(S.mode==="aoe"&&sel.unbound)?fmt(logScaled(r.dps))+" ("+((logScaled(r.dps)/r.dps-1)*100).toFixed(1)+"% vs planner)":"Unbound AoE only";const sp=spent(sel);$("kvPts").innerHTML=`<span class="${sp>S.points?"over":""}">${sp} / ${S.points}</span>`;
   $("kvInt").textContent=P.interval.toFixed(3)+" s";
   $("kvCrit").textContent=P.precision?`always · ${(P.critDmg*100).toFixed(1)}%`:`${(Math.min(1,P.crit+P.ringC)*100).toFixed(1)}% autos · ${(P.critDmg*100).toFixed(1)}%`;
   $("kvHit").textContent=(P.hit*100).toFixed(1)+"%"+(P.eagleSight?" (100% when debuffed)":"");
@@ -668,6 +695,53 @@ async function computeMarginals(){
     b.addEventListener("click",()=>{sel=applyPath(sel,it.path);focusId=it.id;showDetail(it.id);changed()});host.appendChild(b)}
 }
 
+// setups comparison (Unbound vs Single Arrow, rings on/off)
+function dpsLoadout(tree,sheet,over){
+  const upd={...sheet,...(over||{})},o={};for(const k in upd)o[k]=S[k];
+  Object.assign(S,upd);
+  try{return evaluate({...tree},8,.05,false)}finally{Object.assign(S,o)}
+}
+let cmpToken=0;
+async function renderCompare(){
+  const tok=++cmpToken;
+  const rows=[["Unbound loadout (its own sheet)",DEFAULT_SEL,SHEET_U,{}],["Single Arrow loadout (its own sheet)",OLD_BUILD,SHEET_SA,{}],["Single Arrow tree on the Unbound sheet",OLD_BUILD,SHEET_U,{}],["Unbound tree with both ring effects off",DEFAULT_SEL,SHEET_U,{tide:false,frost:false}]];
+  const out=[];
+  for(const [name,selection,sheet,over] of rows){
+    await new Promise(r=>setTimeout(r,0));if(tok!==cmpToken)return;
+    const r=dpsLoadout(selection,sheet,over);out.push([name,r.dps,(r.A.starved/Math.max(1,S.fight)*100)])
+  }
+  if(tok!==cmpToken)return;
+  const top=out[0][1];
+  $("cmpRows").innerHTML=out.map(([n,d,st],i)=>`<span>${n}</span><span class="v">${fmt(d)}${i===1?"":` <small style="color:var(--muted)">(log-scaled ${fmt(logScaled(d))})</small>`}</span><span class="p">${i===0?"base":((d/top-1)*100).toFixed(1)+"%"}${st>=1?` · mana ${st.toFixed(0)}%`:""}</span>`).join("");
+}
+
+// Parking plan: best 1-point nodes to hold while saving for a 5-point node (refunds are free)
+let parkRunning=false;
+async function planParking(){
+  if(parkRunning)return;parkRunning=true;
+  const out=$("parkOut"),n=Math.max(0,Math.min(6,Math.floor(+$("parkN").value||0)));
+  out.innerHTML='<span class="note" style="grid-column:1/-1">Working…</span>';
+  try{
+    let s={...sel},cur=evaluate(s,3,.1,false).dps;const base=cur,rows=[];
+    for(let i=0;i<n;i++){
+      let best=null;
+      for(const nd of N){
+        const p=searchPath(s,nd.id);if(!p||p.cost!==1)continue;
+        const t=applyPath(s,p),d=evaluate(t,3,.1,false).dps-cur;
+        if(d>1e-6&&(!best||d>best.d))best={nd,t,d};
+        if(Math.random()<.2)await new Promise(r=>setTimeout(r,0));
+      }
+      if(!best)break;
+      s=best.t;cur+=best.d;const rk=s[best.nd.id];
+      rows.push([best.nd.name+(best.nd.m>1&&rk>1?" (rank "+rk+")":""),best.d/base*100,(cur/base-1)*100]);
+    }
+    if(!rows.length){out.innerHTML='<span class="note" style="grid-column:1/-1">Nothing to park with that many points.</span>';return}
+    out.innerHTML=rows.map((r,i)=>`<span class="note">${i+1}</span><span>${r[0]}</span><span class="v" style="color:var(--gain)">+${r[1].toFixed(2)}%</span><span class="p">${r[2].toFixed(2)}% total</span>`).join("")+
+      `<span class="note" style="grid-column:1/-1;margin-top:6px">When you reach 5 points, refund these in reverse order (${rows.slice().reverse().map(r=>r[0]).join(", ")}), then buy the tier IV node. Mana and sustain are not affected by parked nodes.</span>`;
+  }finally{parkRunning=false}
+}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="parkBtn")planParking()});
+
 // optimizer
 let optRunning=false;
 async function greedyFill(s,budget,tick){
@@ -704,10 +778,12 @@ async function optimize(deep){
 }
 
 let recalcTimer;
-function changed(){save();renderTree();renderResults();clearTimeout(recalcTimer);recalcTimer=setTimeout(computeMarginals,250)}
+function changed(){save();renderTree();renderResults();clearTimeout(recalcTimer);recalcTimer=setTimeout(()=>{renderCompare();computeMarginals()},250)}
 function setMode(m){S.mode=m;$("m-single").setAttribute("aria-pressed",m==="single");$("m-aoe").setAttribute("aria-pressed",m==="aoe");changed()}
 $("m-single").addEventListener("click",()=>setMode("single"));$("m-aoe").addEventListener("click",()=>setMode("aoe"));
-$("mineBtn").addEventListener("click",()=>{sel={...MY_BUILD};focusId=null;changed();note("Loaded your saved build.")});
+function loadLoadout(tree,sheet,msg){Object.assign(S,sheet);sel={...tree};S.off={};focusId=null;buildFields();changed();note(msg)}
+$("mineBtn").addEventListener("click",()=>loadLoadout(DEFAULT_SEL,SHEET_U,"Loaded the Unbound loadout and its Lv 85 sheet."));
+$("saBtn").addEventListener("click",()=>loadLoadout(OLD_BUILD,SHEET_SA,"Loaded the Single Arrow loadout and its Lv 82 sheet."));
 $("resetBtn").addEventListener("click",()=>{sel={venom_tip:1};focusId=null;changed()});
 $("pinBtn").addEventListener("click",()=>{baseline={dps:last.dps,mode:S.mode};changed();note("Baseline saved. Changes now show against it.")});
 $("optBtn").addEventListener("click",()=>optimize(false));$("deepBtn").addEventListener("click",()=>optimize(true));
@@ -717,8 +793,8 @@ buildFields();$("m-single").setAttribute("aria-pressed",S.mode==="single");$("m-
 changed();
 </script>
 
-<footer class="siteFtr"><span>Void Idle Tools: fan-made planners for a Single Arrow + Apex Predator Bow. Numbers are estimates from a Level 74 character.</span><span><a href="/">Home</a> · <a href="/new-player">New Player Build</a> · <a href="/bow-planner">Planner</a></span></footer>
-<div class="sdrawer" id="sdrawer" role="dialog" aria-modal="true" aria-label="All pages"><div class="sheet"><a href="/">Home</a><h3>Start here</h3><a href="/new-player">New Player Build</a><h3>Bow tree</h3><a href="/bow-planner" aria-current="page">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/bow-build">Bow Build Guide</a><h3>General tree</h3><a href="/general-planner">General Planner</a><a href="/general-roadmap">General Roadmap</a><a href="/general-endgame">General Endgame</a><h3>Display</h3><a href="#" data-themebtn onclick="return false">Switch light or dark theme</a></div></div>
+<footer class="siteFtr"><span>Void Idle Tools: fan-made planners for a Single Arrow + Apex Predator Bow. Numbers are estimates from a Level 83 character.</span><span><a href="/">Home</a> · <a href="/new-player">New Player Build</a> · <a href="/bow-planner">Planner</a></span></footer>
+<div class="sdrawer" id="sdrawer" role="dialog" aria-modal="true" aria-label="All pages"><div class="sheet"><a href="/">Home</a><h3>Start here</h3><a href="/new-player">New Player Build</a><h3>Bow tree</h3><a href="/bow-planner" aria-current="page">Bow Planner</a><a href="/bow-runs">Bow Test Runs</a><a href="/bow-roadmap">Bow Roadmap</a><a href="/bow-endgame">Bow Endgame</a><a href="/unbound-roadmap">Unbound Roadmap</a><a href="/unbound-endgame">Unbound Endgame</a><a href="/bow-build">Bow Build Guide</a><h3>General tree</h3><a href="/general-planner">General Planner</a><a href="/general-roadmap">General Roadmap</a><a href="/general-endgame">General Endgame</a><a href="/unbound-general-planner">Unbound General Planner</a><a href="/unbound-general-roadmap">Unbound General Roadmap</a><a href="/unbound-general-endgame">Unbound General Endgame</a><h3>Display</h3><a href="#" data-themebtn onclick="return false">Switch light or dark theme</a></div></div>
 <nav class="bnav" aria-label="Quick links"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a><a href="/new-player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><span>Start</span></a><a href="/bow-planner" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg><span>Planner</span></a><a href="/bow-build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg><span>Guide</span></a><button type="button" data-menu aria-label="All pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button></nav>
 <script src="site.js" defer></script>
 </body>

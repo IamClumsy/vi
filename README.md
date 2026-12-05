@@ -1,6 +1,6 @@
 # Void Idle Tools
 
-A static site: nine tool pages plus a hub page. There is no build step.
+A static site: eight tool pages plus a hub page. There is no build step.
 
 ## Deploy to Vercel
 
@@ -18,6 +18,11 @@ From the command line: run `npx vercel` in this folder, then `npx vercel --prod`
 | `/bow-runs` | Bow Test Runs |
 | `/bow-roadmap` | Bow Roadmap |
 | `/bow-endgame` | Bow Endgame |
+| `/unbound-roadmap` | Unbound Roadmap |
+| `/unbound-endgame` | Unbound Endgame |
+| `/unbound-general-planner` | Unbound General Planner |
+| `/unbound-general-roadmap` | Unbound General Roadmap |
+| `/unbound-general-endgame` | Unbound General Endgame |
 | `/bow-build` | Bow Build Guide |
 | `/general-planner` | General Planner |
 | `/general-roadmap` | General Roadmap |
