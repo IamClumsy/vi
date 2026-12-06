@@ -181,7 +181,7 @@ const TYPES={
   pof:{name:"Path of Force",max:1,fx:{dmg:.5},txt:"+0.5% damage"},
   inner:{name:"Inner Focus",max:4,fx:{dmg:1},txt:"+1% damage"}
 };
-const ANCHOR={dps:554189,crit:78.5,cd:503.07,interval:0.96};
+const ANCHOR={dps:562687,crit:78.5,cd:503.07,interval:0.96};
 const K={dmgBase:164.9,cd:.0019,crit:.0096,spd:.00165};
 const N=[],byId={},kids={};
 function add(id,type,parent,my,label){const n={id,type,parent,my,label:label||TYPES[type].name};N.push(n);byId[id]=n;(kids[parent]=kids[parent]||[]).push(id);return id}

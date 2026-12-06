@@ -403,14 +403,14 @@ const FIGHT=[
 const CHECKS=[["targetBoss","Boss damage applies (your usual packs)",true],["venomOn","Venom imbue on",true],["party","Party play: skip defensive nodes",true],["vulnMax","Vulnerable: only strongest applies",true],["poison","Serpent's Bite Ring poison",true],["grip","Strategist's Grip stacks",true],["tide","Tide-Bound Ring: every 8th cast restores 20% max mana",true],["frost","Frostheart Ring: +50% ability damage (each cast costs 5% of current HP)",true]];
 const DEFENSIVE=new Set(["evasion_1","evasion_2","evasion_3","evasion_4","ev_dodge","ev_lasting","ev_mend","rf_phantom","pa_leech"]);
 const OLD_BUILD={venom_tip:1,keen_eye:1,steady_aim:1,marked_prey_1:1,marked_prey_2:1,marked_prey_3:1,marked_prey_4:1,hunters_mark:1,parasitic_1:1,parasitic_2:1,parasitic_3:1,pa_pierce:1,rapid_draw:4,wind_reader:1,rapid_fire_1:1,rapid_fire_2:1,rapid_fire_3:1,arrow_shower_1:1,arrow_shower_2:1,arrow_shower_3:1,arrow_shower_4:1,rapid_fire_4:1,single_arrow:1,apex_predator:1,marksmans_str_1:1,marksmans_str_2:1,marksmans_str_3:1,marksmans_str_4:1,eagle_sight:1,piercing_shot_1:1,rf_overdraw:1,as_downpour:1};
-const DEFAULT_SEL={venom_tip:1,keen_eye:1,rapid_draw:3,as_downpour:1,parasitic_1:1,parasitic_2:1,parasitic_3:1,hunters_mark_1:1,hunters_mark_2:1,hunters_mark_3:1,hm_quarry:1,wind_reader:1,ps_sniper:1,rapid_fire_1:1,rapid_fire_2:1,rapid_fire_3:1,arrow_shower_1:1,arrow_shower_2:1,arrow_shower_3:1,arrow_shower_4:1,pa_pierce:1,piercing_shot_1:1,piercing_shot_2:1,piercing_shot_3:1,piercing_shot_4:1,unbound:1,apex_predator:1};
+const DEFAULT_SEL={venom_tip:1,keen_eye:1,rapid_draw:2,as_downpour:1,parasitic_1:1,parasitic_2:1,parasitic_3:1,parasitic_4:1,hunters_mark_1:1,hunters_mark_2:1,hunters_mark_3:1,hm_quarry:1,wind_reader:1,ps_sniper:1,rapid_fire_1:1,rapid_fire_2:1,rapid_fire_3:1,arrow_shower_1:1,arrow_shower_2:1,arrow_shower_3:1,arrow_shower_4:1,pa_pierce:1,piercing_shot_1:1,piercing_shot_2:1,piercing_shot_3:1,piercing_shot_4:1,unbound:1,apex_predator:1};
 const MY_BUILD={...DEFAULT_SEL};
 let S={mode:"aoe",off:{}};
 for(const f of [...CHAR,...FIGHT])S[f[0]]=f[3];
 for(const c of CHECKS)S[c[0]]=c[2];
 let sel={...DEFAULT_SEL};
 let baseline=null;
-const SHEET_U={atk:4644,interval:0.96,crit:68.7,critDmg:486.32,execute:106.9,ability:34.3,damage:47.8,boss:17,cdr:8.53,regen:83.8,maxMana:8538,points:85,tide:true,frost:true,volley:20,armorPen:14,auraDps:3};
+const SHEET_U={atk:4644,interval:0.96,crit:68.7,critDmg:489.21,execute:106.9,ability:35.3,damage:48.3,boss:17,cdr:8.84,regen:89.3,maxMana:8590,points:86,tide:true,frost:true,volley:20,armorPen:14,auraDps:3};
 const SHEET_REF={atk:3527,interval:0.9984,crit:66.5,critDmg:469.59,execute:78.3,ability:34.3,damage:46.5,boss:23.9,cdr:8.53,regen:83.1,maxMana:6301,points:82,tide:true,frost:true,volley:0,armorPen:0,auraDps:3};
 const SHEET_SA={atk:3521.65,interval:1.0066,crit:73.8,critDmg:500.09,execute:72.5,ability:38.6,damage:49.3,boss:36.0,cdr:14.18,regen:6.2,maxMana:5989,points:80,tide:false,frost:false,volley:0,armorPen:0,auraDps:0};
 const NEWDEF={vulnMax:true};for(const k of ["atk","interval","hit","crit","critDmg","damage","regen","maxMana","points","mastery","execute","ability","boss","cdr","execFrac","poisonLoss","partyVuln","ringCrit","atkBuff","ringUp","gripReset","gripEff","bzkShare"])NEWDEF[k]=S[k];
