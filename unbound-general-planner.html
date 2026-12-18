@@ -243,7 +243,7 @@ const TYPES={
   pof:{name:"Path of Force",max:1,fx:{dmg:.5},txt:"+0.5% damage"},
   inner:{name:"Inner Focus",max:4,fx:{dmg:1},txt:"+1% damage"}
 };
-const ANCHOR={dps:562687,crit:78.5,cd:503.07,interval:0.96};
+const ANCHOR={dps:792387,crit:83.1,cd:508.46,interval:0.94};
 const K={dmgBase:164.9,cd:.0019,crit:.0096,spd:.00165};
 const N=[],byId={},kids={};
 function add(id,type,parent,my,label){const n={id,type,parent,my,label:label||TYPES[type].name};N.push(n);byId[id]=n;(kids[parent]=kids[parent]||[]).push(id);return id}
@@ -259,10 +259,10 @@ function lane(key,title,parent,chain,leaves,row){
 const P="power",A="aim",E="edge",M="malice",H="haste";
 lane("c1","Column 1","pof",[[P,2],[A,1],[E,2],[M,2],[H,1],[P,2],[A,1],[E,2,"Edge Path"],[E,2],[E,2]],[[H,0],[A,0]],"main");
 lane("c2","Column 2","pof",[[E,2],[M,2],[H,1],[P,2],[H,1],[P,2]],[],"main");
-lane("c3","Column 3","pof",[["hastefocus",1],[A,1],[M,1],[P,0]],[],"main");
+lane("c3","Column 3","pof",[["hastefocus",1],[A,1],[M,2],[P,0]],[],"main");
 lane("c4","Column 4","pof",[["powerfocus",1],[E,2],[H,1],[A,0]],[],"main");
 lane("c5","Column 5","pof",[[A,1],[E,2],[M,2],[H,1],[P,2],[A,1]],[],"main");
-lane("c2b","Column 2 branch","c2_3",[[A,1],[E,1],[M,2],[M,2,"Malice Path"],[M,2],[M,2]],[[E,2],[P,2]],"branch");
+lane("c2b","Column 2 branch","c2_3",[[A,1],[E,2],[M,2],[M,2,"Malice Path"],[M,2],[M,2]],[[E,2],[P,2]],"branch");
 lane("c1m","Column 1 side branch","c1_3",[[E,2],[M,2]],[],"branch");
 lane("c1a","Aim Path branch","c1_6",[[A,0,"Aim Path"],[A,0],[A,0]],[[M,0],[P,0]],"branch");
 lane("c2c","Edge Path branch","c2b_2",[[E,2,"Edge Path"],[E,2],[E,2]],[[H,0],[A,0]],"branch");
@@ -274,7 +274,7 @@ lane("c5e","Power Path","c5c_0",[[P,2,"Power Path"],[P,2],[P,2]],[[E,2],[H,0]],"
 const isPath=n=>false;const mult=n=>isPath(n)?2:1;
 const MY={};N.forEach(n=>MY[n.id]=n.my);
 const maxOf=id=>TYPES[byId[id].type].max;
-let R={},POINTS=89,mode="add";
+let R={},POINTS=91,mode="add";
 try{const s=JSON.parse(localStorage.getItem("generalplanner.unbound.v1")||"null");if(s&&s.r){R=s.r;POINTS=s.points||55}}catch(e){}
 if(!Object.keys(R).length)R={...MY};
 N.forEach(n=>{if(R[n.id]==null)R[n.id]=0;R[n.id]=Math.min(R[n.id],maxOf(n.id))});
